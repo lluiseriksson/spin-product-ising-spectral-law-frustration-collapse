@@ -1,0 +1,635 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Curv}{\operatorname{Curv}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\FPetz}{\mathcal{F}_{\mathrm{Petz}}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title{\textbf{Exact Spin-Product Spectral Law, Harary-Balanced Bipartite Rigidity, Clifford/Hadamard/Paley Frustration Saturation, and Finite-Drive Curvature Thresholds for Weighted and Signed \texorpdfstring{$n$}{n}-Qubit Ising Lindblad Semigroups}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a self-contained spectral theory for the local Petz Fisher-information contraction operator (entropic Ricci curvature operator at the invariant state) of driven $n$-qubit Lindblad semigroups with arbitrary weighted and signed Ising interactions $H(G,J,h)=\sum_{v\in V}h_v Z_v+\sum_{\{u,v\}\in E}J_{uv}Z_u Z_v$ and heterogeneous local single-qubit reset rates $\gamma_v>0$ (both unital depolarizing baths at every finite drive $\Omega\in\mathbb{R}$ and non-unital $|+\rangle$-reset baths in the secular high-drive limit). Across every symmetric Petz monotone metric $f\in\FPetz$, the linear curvature-collapse operator $S_{\mathrm{ent}}(G,J,\gamma)$ decomposes unitarily into weighted hypercube cut-blocks $S_{A,\epsilon}$ on $2^{|V\setminus A|}$ states.
+First (\textbf{Theorem~\ref{thm:spin-product}}), rewriting $S_{A,\epsilon}u=\lambda u$ via $v=D_{A,\gamma}^{-1/2}u$ reduces the $2^m\times 2^m$ eigenproblem to a sum of $m$ pairwise commuting single-qubit Hamiltonians $H(\lambda)=\sum_{r\in V\setminus A}\gamma_r(w_r\sigma_x^{(r)}+\frac{\lambda}{2}\sigma_z^{(r)})$, yielding an exact multiplicity-preserving bijection between all $2^m$ eigenvalues of $S_{A,\epsilon}$ and sign vectors $s\in\{\pm 1\}^{V\setminus A}$ via the unique real root of $F_s(\lambda)=\sum_{r}\gamma_r(s_r\sqrt{\lambda^2/4+w_r^2}-\lambda/2)-\Gamma_A\lambda=0$, together with explicit dressed product eigenvectors, $\mathbb{Z}_2$ gauge (Harary Wilson-loop holonomy) invariance, and a sharp convex/concave two-sided sandwich in the weighted $\ell^1/\ell^2$ cut norms $(W_{1,\gamma},W_{2,\gamma})$.
+Second (\textbf{Theorem~\ref{thm:degree-ceiling}}), we prove the \emph{Universal $\ell^1$-Degree Ceiling and Harary-Balanced Bipartite Rigidity Theorem}: for heterogeneous rates $\kappa_{\mathrm{ent}}(G,J,\gamma)\le\sqrt{D D_\gamma^2/(D+D_\gamma)}$, specializing for uniform rates to $\kappa_{\mathrm{ent}}(G,J)\le D/\sqrt{2}$ ($D=\max_v\sum_u|J_{vu}|$) with equality \emph{if and only if} $(G,J)$ contains a Harary-balanced, bipartite, $D$-$\ell^1$-regular connected component---yielding exact values for all ferromagnetic $d$-regular bipartite graphs (every hypercube $Q_d^+$, even torus, and balanced $K_{d,d}^+$) and strict suppression under any frustrated cycle or non-bipartiteness.
+Third (\textbf{Theorem~\ref{thm:spectral-master}}), combining the concave sandwich with the signed adjacency norm $\|J\|_{\mathrm{op}}$ yields $\kappa_{\mathrm{ent}}(G,J)\le\min(\sqrt{\Delta/(\Delta+1)},\sqrt{(n-1)/n})\|J\|_{\mathrm{op}}$. This proves exact Star-floor saturation $\kappa_{\mathrm{ent}}=d/\sqrt{d+1}$ across three infinite orthogonal families: every Hadamard bipartite graph $K_{d,d}^{H_d}$, every $d$-dimensional $\pi$-flux hypercube $Q_d^\pi$ (via the Jordan--Wigner Clifford identity $A_{Q_d^\pi}^2=d I_{2^d}$), and every Paley ($q\equiv 1\pmod 4$) and symmetric Conference signed complete graph $K_n^\sigma$---achieving unbounded $\sqrt{(d+1)/2}$ and $\Theta(\sqrt{n})$ frustration suppression---alongside a universal $O(\sqrt{d})$ Ramanujan barrier via Marcus--Spielman--Srivastava signings and a sharp spin-glass ground-state lower bound yielding $\Theta(\sqrt{n})$ confinement on the Sherrington--Kirkpatrick spin glass.
+Fourth (\textbf{Theorem~\ref{thm:kab-k2m}}), we give a four-line proof of $\kappa_{\mathrm{ent}}(K_{a,b}^+)=\sqrt{ab^2/(a+b)}$ for all $1\le a\le b$ with strict mixed-cut dominance, and solve every gauge class of signed $K_{2,m}$ in closed form, locating the GHZ-to-Star branch crossover inside the $O(1)$ band $\frac{m}{2}+1<r_c(m)<\frac{m}{2}+\frac{3}{2}$ ($m\ge 9$).
+Fifth (\textbf{Theorem~\ref{thm:finite-omega}}), for unital local depolarizing semigroups we characterize the exact finite-drive positivity threshold $\Omega_c(G,J)$, proving a factor-of-$2$ Clifford sandwich and an exact Star-vs-GHZ scale reversal: 1-body Star cuts lose positivity first at $\Omega_c=\Theta(d^{-1/2})$ (governed by a compact limiting Jacobi operator $T_\infty$), whereas macroscopic GHZ cuts on $K_{d,d}^+$ remain positive up to the exact analytic limit $\lim_{d\to\infty}\Omega_c^{\mathrm{GHZ}}(K_{d,d}^+)=\gamma\sqrt{(51\sqrt{17}-107)/32}\approx 1.796510\,\gamma$ before overtaking Stars at strong drive.
+All scalar algebraic, sum-of-squares, and threshold cores are mechanized in $34/34$ constructive \texttt{Init}-only Lean~4.36.0 theorems ($0$ \texttt{sorry}, $0$ \texttt{Classical.choice}), and $28{,}178$ signed cut-block sectors are certified over exact $\mathbb{Q}$ in an AST-audited zero-float suite.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} Quantum Markov semigroups; Petz monotone metrics; entropic Ricci curvature; weighted and signed Ising models; spin-product factorization; Harary balance; Hadamard and Paley graphs; $\pi$-flux hypercubes; Ramanujan signings; frustration phase transitions; Lean~4.
+
+\noindent\textbf{Canonical Record:} \texttt{ARR-2026-673TF4ED8A9Z3TRY}\\
+\noindent\textbf{Code \& Lean~4 Artifact:} \url{https://github.com/lluiseriksson/spin-product-ising-spectral-law-frustration-collapse}
+
+% ============================================================================
+\section{Introduction}
+% ============================================================================
+
+Quantum functional inequalities---in particular modified logarithmic Sobolev inequalities (MLSI) and noncommutative Bakry--\'Emery / entropic Ricci curvature bounds with respect to Petz monotone Riemannian metrics~\cite{Petz1996,LesniewskiRuskai1999,CarlenMaas2017,CarlenMaas2020,DattaRouze2020,GaoRouze2022,BrannanGaoJunge2022,WirthZhang2023}---govern rapid mixing, decoherence stability, and contractivity of finite-dimensional quantum Markov semigroups (QMS) generated by Gorini--Kossakowski--Sudarshan--Lindblad (GKLS) operators~\cite{Lindblad1976,GKS1976}. While reversible (detailed-balance) semigroups enjoy rich gradient-flow geometry and tensorization properties under commuting local dissipators~\cite{CarlenMaas2017,KastoryanoTemme2013,GaoRouze2022}, adding a coherent Hamiltonian drive $-i\Omega[H,\cdot]$ breaks detailed balance and introduces an antisymmetric drift component $K_A$ whose commutator $[H_A,K_A]$ with the symmetric dissipative part $H_A$ can drive the local entropic Ricci curvature $\kappa_f(\Omega)$ strictly negative at large driving amplitude $|\Omega|$.
+
+In $n$-qubit open quantum systems with local single-qubit dissipation and commuting diagonal Ising interactions $H(G,J,h)=\sum_{v\in V}h_v Z_v + \sum_{\{u,v\}\in E}J_{uv}Z_u Z_v$, the underlying Hilbert--Schmidt operator space has dimension $4^n-1$, making direct spectral analysis of the curvature operator intractable already beyond $n\approx 6$ qubits. Yet in the Pauli basis, the linear curvature-collapse operator $S_{\mathrm{ent}}(G,J,\gamma)$ governing $\kappa_f(\Omega)/|\Omega|\to -\kappa_{\mathrm{ent}}(G,J,\gamma)$ exhibits a remarkable algebraic structure: it block-diagonalizes unitarily into $2^{|V\setminus A|}\times 2^{|V\setminus A|}$ weighted hypercube matrices $S_{A,\epsilon}$ indexed by vertex cuts $\emptyset\neq A\subsetneq V$ and spin-flip sign sectors $\epsilon\in\{\pm 1\}^A$. Even after this cut-block reduction, each block still has exponential dimension $2^{|V\setminus A|}$, raising five fundamental mathematical questions:
+\begin{enumerate}
+\item[(Q1)] \emph{Can the $2^m\times 2^m$ weighted hypercube eigenproblem $S_{A,\epsilon}u=\lambda u$ be solved analytically for arbitrary real couplings $J_{uv}\in\mathbb{R}$ and heterogeneous site rates $\gamma_v>0$, beyond symmetric Perron--Frobenius special cases such as stars or $K_n$?}
+\item[(Q2)] \emph{What is the universal sharp upper bound on $\kappa_{\mathrm{ent}}(G,J)$ in terms of vertex degree, and which graphs and signings achieve equality?}
+\item[(Q3)] \emph{How does spin-glass frustration (negative Harary Wilson-loop holonomies $\prod_{e\in C}\sigma_e=-1$) suppress cooperative multi-qubit GHZ collapse, and can algebraic or Ramanujan signings annihilate GHZ amplification completely across infinite graph families?}
+\item[(Q4)] \emph{What is the exact value of $\kappa_{\mathrm{ent}}$ on all complete bipartite graphs $K_{a,b}^+$ and across all gauge classes of frustrated signed $K_{2,m}$?}
+\item[(Q5)] \emph{At finite driving amplitude $\Omega\in\mathbb{R}$, when does positive entropic Ricci curvature first fail ($\kappa_f(\Omega)=0$), and which cut modes trigger curvature loss first?}
+\end{enumerate}
+
+This paper answers (Q1)--(Q5) in closed form in a self-contained presentation. The key observation (\textbf{Theorem~\ref{thm:spin-product}}) is that every $2^m\times 2^m$ weighted cut-block generalized eigenproblem $X_{w,\gamma}v=\lambda D_{A,\gamma}v$ factorizes identically into $m$ decoupled single-qubit spins $w_r\sigma_x^{(r)}+\frac{\lambda}{2}\sigma_z^{(r)}$, reducing the $4^n$-dimensional many-body superoperator problem to a $1$-dimensional strictly monotone scalar equation for each of its $2^m$ eigenvalues. From this master law, Theorems~\ref{thm:degree-ceiling}--\ref{thm:finite-omega} follow by direct spectral and variational arguments linking driven Ising semigroups to Harary balance~\cite{Harary1953}, Jordan--Wigner Clifford operators, Hadamard and Paley/Conference matrices, Marcus--Spielman--Srivastava Ramanujan signings~\cite{MSS2015}, and spin-glass ground-state energies.
+
+% ============================================================================
+\section{Self-Contained Setup, Entropic Curvature, and Cut-Block Decomposition}
+% ============================================================================
+
+Let $\mathcal{H}_n=(\mathbb{C}^2)^{\otimes n}$ ($N=2^n$) and $\mathcal{H}_0=\{X\in M_N(\mathbb{C}): X=X^\dagger,\;\Tr(X)=0\}$ equipped with the Hilbert--Schmidt inner product $\langle X,Y\rangle_{\mathrm{HS}}=\Tr(XY)$. A symmetric Petz function $f\in\FPetz$ is an operator-monotone function on $(0,\infty)$ satisfying $f(1)=1$ and $f(x)=x f(x^{-1})$, inducing the symmetric operator mean $m_f(a,b)=b\,f(a/b)$ and the monotone metric $\langle X,Y\rangle_{\sigma,f}=\Tr(X^\dagger J_{\sigma,f}^{-1}(Y))$ at any faithful density matrix $\sigma>0$~\cite{Petz1996,LesniewskiRuskai1999}. On an eigenbasis $\sigma|a\rangle=p_a|a\rangle$, $(J_{\sigma,f}^{-1}(Y))_{ab}=m_f(p_a,p_b)^{-1}Y_{ab}$; in particular, at the maximally mixed state $\sigma_{\mathrm{tr}}=2^{-n}I_{2^n}$, $m_f(2^{-n},2^{-n})=2^{-n}$ for \emph{every} $f\in\FPetz$, so $J_{\sigma_{\mathrm{tr}},f}^{-1}=2^n\operatorname{id}$ is completely metric-independent.
+
+Let $\mathcal{L}_\Omega^*$ be a primitive GKLS generator on $M_N(\mathbb{C})$ with unique faithful invariant state $\sigma_\Omega>0$, and let $M_f(\sigma_\Omega)$ be the Gram matrix of $\langle\cdot,\cdot\rangle_{\sigma_\Omega,f}$ on an HS-orthonormal basis of $\mathcal{H}_0$. In the $M_f$-orthonormalized frame, $-\mathcal{L}_\Omega^*|_{\mathcal{H}_0}$ is represented by $A=M_f^{1/2}(-\mathcal{L}_\Omega^*)M_f^{-1/2}=H_A+K_A$, where $H_A=\frac{1}{2}(A+A^\dagger)$ and $K_A=\frac{1}{2}(A-A^\dagger)$. Differentiating the quadratic Fisher-information / linearized relative-entropy functional $I_{\sigma_\Omega,f}(X):=\langle X, H_A X\rangle$ along $\dot{X}=-A X$ gives
+\[
+-\frac{d}{dt}\langle X(t), H_A X(t)\rangle
+= \langle X, (H_A A + A^\dagger H_A) X\rangle
+= 2\langle H_A^{1/2} X,\, \Curv_f(\mathcal{L}_\Omega^*)\, H_A^{1/2} X\rangle,
+\]
+where the \emph{local entropic Ricci curvature operator} (when $H_A>0$) and its curvature lower bound are
+\begin{equation}\label{eq:curv-def}
+\Curv_f(\mathcal{L}_\Omega^*) := H_A + \frac{1}{2}H_A^{-1/2}[H_A, K_A]H_A^{-1/2},
+\qquad
+\kappa_f(\Omega) := \lambda_{\min}\!\big(\Curv_f(\mathcal{L}_\Omega^*)\big).
+\end{equation}
+Thus $\kappa_f(\Omega)$ is the exact optimal local exponential contraction rate of the quadratic Petz Fisher-information functional $I_{\sigma_\Omega,f}(X)=\langle X,H_A X\rangle$ along the linearized semigroup at $\sigma_\Omega$. In the reversible detailed-balance case ($K_A=0$), $\Curv_f=H_A$ agrees with the infinitesimal Carlen--Maas/BKM local curvature at $\sigma_\Omega$~\cite{CarlenMaas2017,DattaRouze2020}; for non-reversible driven semigroups ($K_A\neq 0$), the commutator term $\frac{1}{2}H_A^{-1/2}[H_A,K_A]H_A^{-1/2}$ captures the exact first-order non-normality obstruction to local Fisher-information contraction (whereas global geodesic convexity / global MLSI on the full state manifold is a strictly stronger property, noted explicitly in Section~8).
+
+Now let $G=(V,E,J)$ be a finite simple graph on $V=\{1,\dots,n\}$ with real symmetric coupling matrix $J=(J_{uv})_{u,v\in V}\in\mathbb{R}^{n\times n}$ ($J_{uu}=0$, $J_{uv}=0$ for $\{u,v\}\notin E$), longitudinal fields $h=(h_v)_{v\in V}\in\mathbb{R}^n$, and strictly positive local dissipation rates $\gamma=(\gamma_v)_{v\in V}\in(0,\infty)^n$. Consider the weighted/signed Ising Hamiltonian
+\begin{equation}\label{eq:ising-H}
+H(G,J,h) := \sum_{v\in V} h_v Z_v + \sum_{\{u,v\}\in E} J_{uv} Z_u Z_v,
+\end{equation}
+coupled to either of two local single-qubit $T_1=T_2$ dissipators:
+\begin{align}
+\mathcal{L}_{\mathrm{dep}}^{(n)*}(\rho) &:= \sum_{v\in V} \gamma_v\left(\frac{I_2}{2}\otimes\Tr_v(\rho)-\rho\right)
+&&\text{(unital local depolarizing)}, \label{eq:dep}\\
+\mathcal{L}_{\mathrm{rst}}^{(n)*}(\rho) &:= \sum_{v\in V} \gamma_v\left(|+\rangle\langle +|_v\otimes\Tr_v(\rho)-\rho\right)
+&&\text{(non-unital local $|+\rangle$-reset)}, \label{eq:rst}
+\end{align}
+generating $\mathcal{L}_{\Omega,\mathrm{dep}}^*=-i\Omega\ad_H+\mathcal{L}_{\mathrm{dep}}^{(n)*}$ and $\mathcal{L}_{\Omega,\mathrm{rst}}^*=-i\Omega\ad_H+\mathcal{L}_{\mathrm{rst}}^{(n)*}$. Let $\mathcal{P}_n^*=\{I,X,Y,Z\}^{\otimes n}\setminus\{I^{\otimes n}\}$ be the normalized Pauli basis ($2^{-n/2}P$, $P\in\mathcal{P}_n^*$) of $\mathcal{H}_0$, and define the heterogeneous Pauli-rate weight $\Gamma(P):=\sum_{v:P_v\neq I}\gamma_v>0$.
+
+\begin{proposition}[Self-Contained Reduction to $H_\infty^{(n)}$ and $S_{\mathrm{ent}}$]\label{prop:reduction}
+Define $H_\infty^{(n)}:=\diag(\Gamma(P))_{P\in\mathcal{P}_n^*}$ and the Hermitian, traceless entanglement-collapse operator
+\begin{equation}\label{eq:Sent-def}
+S_{\mathrm{ent}}(G,J,\gamma) := \frac{1}{2}\big(H_\infty^{(n)}\big)^{-1/2}\big[H_\infty^{(n)},\, i\ad_{H(G,J,h)}\big]\big(H_\infty^{(n)}\big)^{-1/2}.
+\end{equation}
+\begin{enumerate}
+\item \textbf{Unital local depolarizing (exact for all finite $\Omega\in\mathbb{R}$):} For every $\Omega\in\mathbb{R}$ and every $f\in\FPetz$, $\sigma_\Omega\equiv 2^{-n}I_{2^n}$, $H_A\equiv H_\infty^{(n)}$, $K_A\equiv \Omega\,i\ad_H$, and
+\begin{equation}\label{eq:curv-exact-dep}
+\Curv_f(\mathcal{L}_{\Omega,\mathrm{dep}}^*) = H_\infty^{(n)} + \Omega\,S_{\mathrm{ent}}(G,J,\gamma),
+\qquad
+\lim_{|\Omega|\to\infty}\frac{\kappa_f(\Omega)}{|\Omega|} = -\kappa_{\mathrm{ent}}(G,J,\gamma),
+\end{equation}
+where $\kappa_{\mathrm{ent}}(G,J,\gamma):=\lambda_{\max}\!\big(S_{\mathrm{ent}}(G,J,\gamma)\big)$ is independent of $f\in\FPetz$ and of the longitudinal fields $h$.
+\item \textbf{Non-unital local $|+\rangle$-reset (secular high-drive limit):} Assume the Bohr spin-flip non-resonance condition
+\begin{equation}\label{eq:nonres}
+\nu_v(z_{\neq v}) := h_v + \sum_{u\in V} J_{uv}(-1)^{z_u} \neq 0 \qquad \forall\,v\in V,\;\forall\,z\in\{0,1\}^n.
+\end{equation}
+Then $\sigma_\Omega\to 2^{-n}I_{2^n}$ as $|\Omega|\to\infty$, and for every $f\in\FPetz$, $H_A(\Omega)\to H_\infty^{(n)}$ identically (off-diagonal dissipative and first-order metric-derivative Jordan terms cancel site by site), $K_A(\Omega)=\Omega\,i\ad_H+O(1)$, and $\lim_{|\Omega|\to\infty}\kappa_f(\Omega)/|\Omega|=-\kappa_{\mathrm{ent}}(G,J,\gamma)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part~1:} Each local depolarizer satisfies $\mathcal{L}_{\mathrm{dep},v}^*(I)=0$ and $\mathcal{L}_{\mathrm{dep},v}^*(A)=-\gamma_v A$ for $A\in\{X,Y,Z\}$, so $\mathcal{L}_{\mathrm{dep}}^{(n)*}(P)=-\Gamma(P)P$ on every $P\in\mathcal{P}_n^*$ and $\mathcal{L}_{\Omega,\mathrm{dep}}^*(2^{-n}I_{2^n})=0$. Because $H_\infty^{(n)}>0$, $2^{-n}I_{2^n}$ is the unique invariant state for every $\Omega\in\mathbb{R}$. Since $M_f(2^{-n}I_{2^n})=2^n I_{4^n-1}$ is scalar for all $f\in\FPetz$, $A=M_f^{1/2}(-\mathcal{L}_{\Omega,\mathrm{dep}}^*)M_f^{-1/2}=H_\infty^{(n)}+\Omega\,i\ad_H$, giving~\eqref{eq:curv-exact-dep}. Because $\sum_v h_v Z_v$ preserves the support $\{v:P_v\neq I\}$ of every Pauli string, $[H_\infty^{(n)},i\ad_{\sum h_v Z_v}]=0$, so $S_{\mathrm{ent}}$ is independent of $h$. Furthermore, conjugation by the Pauli-parity reflection (or sign flip of $Y$) shows that $\spec(S_{\mathrm{ent}})$ is symmetric under $\lambda\mapsto -\lambda$ (also proved directly in Proposition~\ref{prop:cut-block}), so $\lambda_{\min}(\pm S_{\mathrm{ent}})=-\lambda_{\max}(S_{\mathrm{ent}})=-\kappa_{\mathrm{ent}}(G,J,\gamma)$.
+
+\emph{Part~2:} On qubit $v$, $\mathcal{L}_{\mathrm{rst},v}^*(I)=\gamma_v X_v$ and $\mathcal{L}_{\mathrm{rst},v}^*(A)=-\gamma_v A$ ($A\in\{X,Y,Z\}$). In Lindblad form, $\mathcal{L}_{\mathrm{rst},v}^*=\frac{\gamma_v}{4}\mathcal{D}_{Z_v}+\frac{\gamma_v}{4}(\mathcal{D}_{X_v}+\mathcal{D}_{Y_v}+\text{shift})$, decomposing into $\omega=0$ dephasing $\frac{\gamma_v}{4}\mathcal{D}_{Z_v}$ plus bit-flip jumps $\sigma_\pm^{(v)}$ whose Bohr frequencies on computational basis states $|z\rangle$ are $\pm 2\nu_v(z_{\neq v})\neq 0$ by~\eqref{eq:nonres}. On $\ker(\ad_H)$, the secular generator therefore annihilates every $Z$-off-diagonal entry via $\mathcal{D}_{Z_v}$ and connects every adjacent hypercube pair $z\leftrightarrow z\oplus e_v$ symmetrically at rate $\frac{\gamma_v}{2}>0$, yielding $\ker(\mathcal{L}_{\mathrm{sec}}^*|_{\ker(\ad_H)})=\mathbb{C}I_{2^n}$. By standard singular perturbation of finite-dimensional generators, the unique invariant state satisfies $\sigma_\Omega=2^{-n}I_{2^n}+\Omega^{-1}\Delta_1+O(\Omega^{-2})$ as $|\Omega|\to\infty$, where $\Delta_1\in\mathcal{H}_0$ solves the $O(1)$ stationarity equation $-i[H,\Delta_1]+\mathcal{L}_{\mathrm{rst}}^{(n)*}(2^{-n}I_{2^n})=0$, i.e.\ $i\ad_H(\Delta_1)=Y:=2^{-n}\sum_{v\in V}\gamma_v X_v$. Under~\eqref{eq:nonres}, this equation is explicitly solvable in closed form: setting
+\[
+\Delta_1 := \sum_{v\in V}\frac{\gamma_v}{2^{n+1}}\sum_{z_{\neq v}\in\{0,1\}^{n-1}}\frac{1}{\nu_v(z_{\neq v})}\,Y_v\otimes |z_{\neq v}\rangle\langle z_{\neq v}| \in \mathcal{H}_0,
+\]
+the identity $i[H,\,Y_v\otimes|z_{\neq v}\rangle\langle z_{\neq v}|]=i\nu_v(z_{\neq v})[Z_v,Y_v]\otimes|z_{\neq v}\rangle\langle z_{\neq v}|=2\nu_v(z_{\neq v})X_v\otimes|z_{\neq v}\rangle\langle z_{\neq v}|$ yields $i\ad_H(\Delta_1)=2^{-n}\sum_v\gamma_v X_v=Y$ identically.
+
+Next, expand the Petz metric operator $J_{\sigma_\Omega,f}^{-1}$ to first order around $\sigma_{\mathrm{tr}}=2^{-n}I_{2^n}$. Because $f\in\FPetz$ satisfies $f(1)=1$ and $f(x)=xf(x^{-1})$, differentiating gives $f'(1)=\frac{1}{2}$, hence $m_f(2^{-n}+\delta_a,2^{-n}+\delta_b)^{-1}=2^n(1-\frac{2^n}{2}(\delta_a+\delta_b))+O(\delta^2)$. Diagonalizing $\sigma_\Omega=2^{-n}I_{2^n}+\Omega^{-1}\Delta_1+O(\Omega^{-2})$ therefore yields the basis-independent first-order Fr\'echet expansion
+\[
+J_{\sigma_\Omega,f}^{-1}(X) = 2^n X - \frac{2^{2n}}{2\Omega}\{\Delta_1, X\} + O(\Omega^{-2}).
+\]
+Restricting to $\mathcal{H}_0$ (denoting $\{B,X\}_0:=\Pi_0\{B,X\}$) and taking the unique positive square root and its inverse gives
+\[
+M_f(\sigma_\Omega)^{\pm 1/2} = 2^{\pm n/2}\!\left(I \mp \frac{2^n}{4\Omega}\{\Delta_1,\cdot\}_0\right) + O(\Omega^{-2}).
+\]
+Conjugating $-\mathcal{L}_{\Omega,\mathrm{rst}}^*=\Omega\,i\ad_H-\mathcal{L}_{\mathrm{rst}}^{(n)*}$ by $M_f(\sigma_\Omega)^{\pm 1/2}$ produces
+\begin{align*}
+A(\Omega) &= M_f(\sigma_\Omega)^{1/2}\!\left(\Omega\,i\ad_H-\mathcal{L}_{\mathrm{rst}}^{(n)*}\right)M_f(\sigma_\Omega)^{-1/2}\\
+&= \Omega\,i\ad_H - \mathcal{L}_{\mathrm{rst}}^{(n)*} - \frac{2^n}{4}\big[\{\Delta_1,\cdot\}_0,\,i\ad_H\big] + O(\Omega^{-1}).
+\end{align*}
+Because $i\ad_H$ is a derivation of the anticommutator ($i\ad_H(\{\Delta_1,X\})=\{i\ad_H(\Delta_1),X\}+\{\Delta_1,i\ad_H(X)\}$) and preserves $\mathcal{H}_0$, we have
+\[
+-\big[\{\Delta_1,\cdot\}_0,i\ad_H\big](X)
+= i\ad_H(\{\Delta_1,X\}_0)-\{\Delta_1,i\ad_H(X)\}_0
+= \{i\ad_H(\Delta_1),X\}_0
+= \{Y,X\}_0
+\]
+identically (note the $+$ sign). Thus $A(\Omega)=\Omega\,i\ad_H-\mathcal{L}_{\mathrm{rst}}^{(n)*}+\frac{2^n}{4}\{Y,\cdot\}_0+O(\Omega^{-1})$.
+
+Finally, on any $P\in\mathcal{P}_n^*$, $-\mathcal{L}_{\mathrm{rst}}^{(n)*}(P)=\Gamma(P)P-\sum_{v:P_v=I}\gamma_v P^{(v:I\to X)}$, whose symmetric part has off-diagonal entries $-\frac{\gamma_v}{2}$ between $P$ and $P^{(v:I\to X)}$. Meanwhile, $\frac{2^n}{4}\{Y,P\}_0=\frac{1}{4}\sum_v\gamma_v\{X_v,P\}_0=\frac{1}{2}\sum_{v:P_v=I}\gamma_v P^{(v:I\to X)}+\frac{1}{2}\sum_{v:P_v=X,\wt(P)\ge 2}\gamma_v P^{(v:X\to I)}$ is Hermitian with off-diagonal entries $+\frac{\gamma_v}{2}$ on the identical pairs. Every off-diagonal entry cancels ($-\frac{\gamma_v}{2}+\frac{\gamma_v}{2}=0$), leaving $H_A(\Omega)=H_\infty^{(n)}+O(\Omega^{-1})$ and $K_A(\Omega)=\Omega\,i\ad_H+O(1)$, so $\Curv_f(\mathcal{L}_{\Omega,\mathrm{rst}}^*)=\Omega\,S_{\mathrm{ent}}(G,J,\gamma)+O(1)$.
+\end{proof}
+
+\begin{proposition}[Cut-Block Decomposition and $\mathbb{Z}_2$ Gauge Invariance]\label{prop:cut-block}
+For any weighted/signed graph $(V,E,J)$ and rates $\gamma\in(0,\infty)^n$, $S_{\mathrm{ent}}(G,J,\gamma)$ is unitarily equivalent to the direct sum
+\begin{equation}\label{eq:direct-sum}
+S_{\mathrm{ent}}(G,J,\gamma) \;\cong\; \bigoplus_{\emptyset\neq A\subsetneq V}\;\bigoplus_{\epsilon\in\{\pm 1\}^A} S_{A,\epsilon}(G,J,\gamma)
+\;\oplus\; 0_{(2^n-1)+2^n-1},
+\end{equation}
+where for each cut $A\subsetneq V$ ($A\neq\emptyset$, $R:=V\setminus A$, $m:=|R|\ge 1$) and sign vector $\epsilon\in\{\pm 1\}^A$, defining $\Gamma_A:=\sum_{a\in A}\gamma_a$ and the signed boundary fields $w_r(A,\epsilon):=\sum_{a\in A}J_{ra}\epsilon_a$ ($r\in R$), the $2^m\times 2^m$ real symmetric operator $S_{A,\epsilon}$ on $(\mathbb{C}^2)^{\otimes R}$ is
+\begin{equation}\label{eq:SAeps-def}
+S_{A,\epsilon} := D_{A,\gamma}^{-1/2}\, X_{w,\gamma}\, D_{A,\gamma}^{-1/2},
+\qquad
+D_{A,\gamma} := \Gamma_A I + \sum_{r\in R}\gamma_r\frac{I-\sigma_z^{(r)}}{2},
+\qquad
+X_{w,\gamma} := \sum_{r\in R}\gamma_r w_r\,\sigma_x^{(r)}.
+\end{equation}
+In particular, $\spec(S_{A,\epsilon})$ is symmetric under $\lambda\mapsto -\lambda$, internal edges inside $A$ or inside $R$ drop out identically, and for every local $\mathbb{Z}_2$ spin-flip gauge $\tau\in\{\pm 1\}^V$ acting by $J^\tau_{uv}:=\tau_u\tau_v J_{uv}$,
+\begin{equation}\label{eq:gauge-inv}
+S_{A,\epsilon}(G,J^\tau,\gamma) \;\cong\; S_{A,\tau|_A\odot\epsilon}(G,J,\gamma),
+\qquad
+\spec\!\big(S_{\mathrm{ent}}(G,J^\tau,\gamma)\big) = \spec\!\big(S_{\mathrm{ent}}(G,J,\gamma)\big).
+\end{equation}
+Consequently, $\kappa_{\mathrm{ent}}(G,J,\gamma)$ depends on the signs of $J$ solely through the Harary cycle holonomies $\prod_{e\in C}\sgn(J_e)$.
+\end{proposition}
+
+\begin{proof}
+Replace the single-qubit $\{X_v,Y_v\}$ basis on each site $v$ by the ladder basis $\sigma_{\pm}^{(v)}=\frac{1}{2}(X_v\pm iY_v)$ (which is supported strictly on weight-$1$ Paulis and orthonormal up to $\sqrt{2}$). Every traceless operator decomposes into blocks spanned by $B_{A,\epsilon;S}:=E_{A,\epsilon}\otimes Z_S$ ($S\subseteq R$), where $E_{A,\epsilon}:=\bigotimes_{a\in A}\sigma_{\epsilon_a}^{(a)}$ has exact rate weight $\Gamma(B_{A,\epsilon;S})=\Gamma_A+\sum_{r\in S}\gamma_r$. When $A=\emptyset$ (pure $Z_S$ strings) or $A=V$ (pure $E_{V,\epsilon}$ strings), $[H,B]=0$ because every edge is internal; these span the kernel summands. For $\emptyset\neq A\subsetneq V$: (i) every internal edge $\{a,a'\}\subseteq A$ satisfies $[Z_a Z_{a'},\sigma_{\epsilon_a}^{(a)}\sigma_{\epsilon_{a'}}^{(a')}]=0$ for all four pairs $(\epsilon_a,\epsilon_{a'})\in\{\pm 1\}^2$ (since $Z_a Z_{a'}$ equals $+1$ on $|00\rangle,|11\rangle$ and $-1$ on $|01\rangle,|10\rangle$, so $\sigma_\pm\otimes\sigma_\pm$ maps between states of equal $Z_a Z_{a'}$-eigenvalue); (ii) every edge inside $R$ commutes with $Z_S$; (iii) each cut edge $\{a,r\}$ ($a\in A,r\in R$) satisfies $[Z_a,\sigma_{\epsilon_a}^{(a)}]=2\epsilon_a\sigma_{\epsilon_a}^{(a)}$ and $Z_r Z_S=Z_{S\triangle\{r\}}$, giving
+\[
+i[H, B_{A,\epsilon;S}] = 2i\sum_{r\in R} w_r(A,\epsilon)\, B_{A,\epsilon;S\triangle\{r\}}.
+\]
+Applying $\frac{1}{2}H_\infty^{-1/2}[H_\infty,i\ad_H]H_\infty^{-1/2}$ multiplies the transition $S\to S\triangle\{r\}$ by $\frac{1}{2}(\Gamma(S\triangle\{r\})-\Gamma(S))\cdot 2i w_r = \pm i\gamma_r w_r$ ($+$ if $r\notin S$, $-$ if $r\in S$) divided by $\sqrt{\Gamma(S)\Gamma(S\triangle\{r\})}$. Conjugating by the diagonal unitary $U_S:=i^{|S|}$ transforms $+i\cdot(-i)=+1$ and $-i\cdot(+i)=+1$ on every hypercube edge, yielding~\eqref{eq:SAeps-def} on $(\mathbb{C}^2)^{\otimes R}$ (with $|0\rangle_r\leftrightarrow I_r$, $|1\rangle_r\leftrightarrow Z_r$). Conjugating $S_{A,\epsilon}$ by $\bigotimes_{r\in R}\sigma_z^{(r)}$ negates $X_{w,\gamma}$ while commuting with $D_{A,\gamma}$, proving $\spec(S_{A,\epsilon})=-\spec(S_{A,\epsilon})$. Finally, under $J^\tau_{uv}=\tau_u\tau_v J_{uv}$, $w_r(A,\epsilon;J^\tau)=\tau_r w_r(A,\tau|_A\odot\epsilon;J)$, and conjugating $S_{A,\epsilon}$ by $\bigotimes_{r:\tau_r=-1}\sigma_z^{(r)}$ absorbs the signs $\tau_r$ on $X_{w,\gamma}$ without altering $D_{A,\gamma}$, proving~\eqref{eq:gauge-inv}.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 1: Exact Complete Spin-Product Spectral Law and Dual Sandwich}
+% ============================================================================
+
+We now solve the $2^m\times 2^m$ weighted hypercube eigenproblem~\eqref{eq:SAeps-def} completely for all $m\ge 1$, all heterogeneous rates $\gamma_r>0$, and all boundary weights $w_r\in\mathbb{R}$ (including zero weights and spectral degeneracies).
+
+\begin{theorem}[Exact Complete $2^m$-Eigenvalue Spin-Product Spectral Law \& Convex/Concave Sandwich]\label{thm:spin-product}
+Fix any cut $\emptyset\neq A\subsetneq V$ ($R=V\setminus A$, $m=|R|\ge 1$), rates $\gamma\in(0,\infty)^n$, and boundary weights $w=(w_r)_{r\in R}\in\mathbb{R}^R$. For each sign vector $s\in\{\pm 1\}^R$, define $F_s:\mathbb{R}\to\mathbb{R}$ by
+\begin{equation}\label{eq:Fs-def}
+F_s(\lambda) := \sum_{r\in R}\gamma_r\!\left(s_r\sqrt{\frac{\lambda^2}{4}+w_r^2}-\frac{\lambda}{2}\right) - \Gamma_A\lambda.
+\end{equation}
+\begin{enumerate}
+\item \textbf{Complete multiplicity-preserving spectrum bijection:} Every $F_s$ is strictly decreasing on $\mathbb{R}$ with $F_s'(\lambda)\le -\Gamma_A<0$ (in the one-sided sense at $\lambda=0$ if $w_r=0$), and hence admits a unique real root $\lambda_s\in\mathbb{R}$. Counting multiplicities, the complete $2^m$-element spectrum of $S_{A,\epsilon}$ is
+\begin{equation}\label{eq:spec-bijection}
+\spec(S_{A,\epsilon}) = \big\{\lambda_s : s\in\{\pm 1\}^R\big\},
+\qquad
+\lambda_{\max}(S_{A,\epsilon}) = \lambda_{(+,\dots,+)} \ge \lambda_s \ge \lambda_{(-,\dots,-)} = -\lambda_{(+,\dots,+)}.
+\end{equation}
+Specifically, $\lambda_{\max}(S_{A,\epsilon})$ is zero if $w\equiv 0$, and otherwise is the unique positive root $\lambda>0$ of
+\begin{equation}\label{eq:spin-product-max}
+\sum_{r\in R}\gamma_r\!\left(\sqrt{\frac{\lambda^2}{4}+w_r^2}-\frac{\lambda}{2}\right) = \Gamma_A\lambda.
+\end{equation}
+Moreover, an explicit basis of eigenvectors is given by the $D_{A,\gamma}^{1/2}$-dressed product states $u_s = D_{A,\gamma}^{1/2}\bigotimes_{r\in R}|\theta_r(\lambda_s),s_r\rangle$, where $|\theta_r(\lambda_s),s_r\rangle$ is the $s_r\sqrt{\lambda_s^2/4+w_r^2}$-eigenvector of $w_r\sigma_x+\frac{\lambda_s}{2}\sigma_z$.
+\item \textbf{Exact convex/concave two-sided sandwich:} Let $R_{\mathrm{eff}}:=\{r\in R: w_r\neq 0\}$, $\Gamma_{\mathrm{eff}}:=\sum_{r\in R_{\mathrm{eff}}}\gamma_r$, $W_{1,\gamma}:=\sum_{r\in R}\gamma_r|w_r|$, and $W_{2,\gamma}:=\sum_{r\in R}\gamma_r w_r^2$. If $R_{\mathrm{eff}}\neq\emptyset$, then
+\begin{equation}\label{eq:dual-sandwich}
+\frac{W_{1,\gamma}^2}{\Gamma_A(\Gamma_A+\Gamma_{\mathrm{eff}})}
+\;\le\;
+\lambda_{\max}(S_{A,\epsilon})^2
+\;\le\;
+\frac{\Gamma_{\mathrm{eff}}\,W_{2,\gamma}}{\Gamma_A(\Gamma_A+\Gamma_{\mathrm{eff}})},
+\end{equation}
+with equality on either side (and hence on both sides simultaneously) if and only if all nonzero $|w_r|$ ($r\in R_{\mathrm{eff}}$) are equal.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1:} Since $D_{A,\gamma}>0$ is invertible, for every $\lambda\in\mathbb{R}$ we have
+\[
+D_{A,\gamma}^{1/2}(S_{A,\epsilon}-\lambda I)D_{A,\gamma}^{1/2}
+= X_{w,\gamma} - \lambda D_{A,\gamma}
+= H(\lambda) - \lambda\!\left(\Gamma_A+\frac{1}{2}\sum_{r\in R}\gamma_r\right)I,
+\]
+where
+\begin{equation}\label{eq:Hlam}
+H(\lambda) := \sum_{r\in R}\gamma_r\!\left(w_r\sigma_x^{(r)}+\frac{\lambda}{2}\sigma_z^{(r)}\right).
+\end{equation}
+Therefore $\dim\ker(S_{A,\epsilon}-\lambda I)=\dim\ker\!\big(H(\lambda)-\lambda(\Gamma_A+\frac{1}{2}\sum_r\gamma_r)I\big)$. Crucially, the $m$ single-qubit Hermitian summands in $H(\lambda)$ act on distinct tensor factors of $(\mathbb{C}^2)^{\otimes R}$ and hence commute pairwise. Diagonalizing each $2\times 2$ traceless Hermitian matrix $w_r\sigma_x+\frac{\lambda}{2}\sigma_z$ gives eigenvalues $\pm\sqrt{\lambda^2/4+w_r^2}$ (even when $w_r=0$ and $\lambda=0$, where both eigenvalues are $0$), so the complete multiset of $2^m$ eigenvalues of $H(\lambda)$ is $\big\{\sum_{r\in R}s_r\gamma_r\sqrt{\lambda^2/4+w_r^2}: s\in\{\pm 1\}^R\big\}$, with orthogonal product eigenbasis $\bigotimes_{r\in R}|\theta_r(\lambda),s_r\rangle$. Consequently, for every $\lambda\in\mathbb{R}$,
+\begin{equation}\label{eq:mult-exact}
+\dim\ker(S_{A,\epsilon}-\lambda I) = \big|\{s\in\{\pm 1\}^R : F_s(\lambda)=0\}\big|.
+\end{equation}
+Now fix $s\in\{\pm 1\}^R$. Each term $\lambda\mapsto s_r\sqrt{\lambda^2/4+w_r^2}-\frac{\lambda}{2}$ is continuous on $\mathbb{R}$, smooth on $\mathbb{R}\setminus\{0\}$, and has left and right derivatives $\frac{s_r\lambda}{4\sqrt{\lambda^2/4+w_r^2}}-\frac{1}{2}\le \frac{1}{2}-\frac{1}{2}=0$ everywhere (Lean \texttt{thm03}). Hence $F_s(\lambda_2)-F_s(\lambda_1)\le -\Gamma_A(\lambda_2-\lambda_1)$ for all $\lambda_2>\lambda_1$. Since $\lim_{\lambda\to\mp\infty}F_s(\lambda)=\pm\infty$, $F_s$ has a unique real root $\lambda_s\in\mathbb{R}$. Summing~\eqref{eq:mult-exact} over all distinct roots accounts for all $2^m$ eigenvalues of $S_{A,\epsilon}$ with exact multiplicities, and $F_{-s}(-\lambda)=-F_s(\lambda)$ implies $\lambda_{-s}=-\lambda_s$. Because $F_{(+,\dots,+)}(\lambda)\ge F_s(\lambda)$ for all $\lambda\in\mathbb{R}$ and $F_s$ is strictly decreasing, $\lambda_{(+,\dots,+)}\ge\lambda_s$ for all $s$, with inactive terms $w_r=0$ contributing $\sqrt{\lambda^2/4}-\lambda/2=0$ for $\lambda\ge 0$.
+
+\emph{Part~2:} Set $u:=\lambda_{\max}(S_{A,\epsilon})/2>0$ and probability weights $\pi_r:=\gamma_r/\Gamma_{\mathrm{eff}}$ on $R_{\mathrm{eff}}$. Then~\eqref{eq:spin-product-max} reads $\sum_{r\in R_{\mathrm{eff}}}\pi_r(\sqrt{u^2+w_r^2}-u)=\frac{2\Gamma_A}{\Gamma_{\mathrm{eff}}}u$.
+\emph{Upper bound:} The function $\phi(t):=\sqrt{u^2+t}-u$ satisfies $\phi''(t)=-\frac{1}{4}(u^2+t)^{-3/2}<0$ (strictly concave on $t\ge 0$; Lean \texttt{thm05}). By Jensen's inequality,
+\[
+\frac{2\Gamma_A}{\Gamma_{\mathrm{eff}}}u
+= \sum_{r\in R_{\mathrm{eff}}}\pi_r\,\phi(w_r^2)
+\le \phi\!\left(\frac{W_{2,\gamma}}{\Gamma_{\mathrm{eff}}}\right)
+= \sqrt{u^2+\frac{W_{2,\gamma}}{\Gamma_{\mathrm{eff}}}} - u.
+\]
+Adding $u$ and squaring both sides yields $u^2\big(\frac{4\Gamma_A}{\Gamma_{\mathrm{eff}}}+\frac{4\Gamma_A^2}{\Gamma_{\mathrm{eff}}^2}\big)\le\frac{W_{2,\gamma}}{\Gamma_{\mathrm{eff}}}$ (Lean \texttt{thm02}), i.e.\ $\lambda_{\max}^2=4u^2\le\frac{\Gamma_{\mathrm{eff}}W_{2,\gamma}}{\Gamma_A(\Gamma_A+\Gamma_{\mathrm{eff}})}$.
+\emph{Lower bound:} The function $\psi(x):=\sqrt{u^2+x^2}-u$ satisfies $\psi''(x)=u^2(u^2+x^2)^{-3/2}>0$ (strictly convex on $x\ge 0$; Lean \texttt{thm06}). By Jensen's inequality,
+\[
+\frac{2\Gamma_A}{\Gamma_{\mathrm{eff}}}u
+= \sum_{r\in R_{\mathrm{eff}}}\pi_r\,\psi(|w_r|)
+\ge \psi\!\left(\frac{W_{1,\gamma}}{\Gamma_{\mathrm{eff}}}\right)
+= \sqrt{u^2+\left(\frac{W_{1,\gamma}}{\Gamma_{\mathrm{eff}}}\right)^2} - u,
+\]
+and squaring gives $\lambda_{\max}^2=4u^2\ge\frac{W_{1,\gamma}^2}{\Gamma_A(\Gamma_A+\Gamma_{\mathrm{eff}})}$. By strict concavity of $\phi$ and strict convexity of $\psi$, equality holds on either side iff $|w_r|$ is constant on $R_{\mathrm{eff}}$ (Lean \texttt{thm04}).
+\end{proof}
+
+\begin{remark}[Scaling Invariance and Exponential Speedup]
+Equation~\eqref{eq:spin-product-max} shows that $\kappa_{\mathrm{ent}}(G,J,\gamma)$ is homogeneous of degree $0$ in $\gamma$ and degree $1$ in $J$, and reduces the evaluation of $\lambda_{\max}(S_{A,\epsilon})$ from $O(8^m)$ dense diagonalization to $O(m)$ scalar bisection. In the remainder of the paper we set uniform rates $\gamma_v\equiv\gamma>0$ (by degree-$0$ homogeneity, $\gamma$ drops out of $S_{\mathrm{ent}}$, so we normalize $\gamma=1$ in Theorems~\ref{thm:degree-ceiling}--\ref{thm:kab-k2m} and restore $\gamma$ explicitly in Theorem~\ref{thm:finite-omega}).
+\end{remark}
+
+% ============================================================================
+\section{Theorem 2: Universal \texorpdfstring{$\ell^1$}{l1}-Degree Ceiling and Harary-Balanced Bipartite Rigidity}
+% ============================================================================
+
+For uniform rates $\gamma_v\equiv 1$, define the $\ell^1$-degree of vertex $v\in V$ by $\deg_1(v):=\sum_{u\in V}|J_{vu}|$ and the maximum $\ell^1$-degree by $D:=\max_{v\in V}\deg_1(v)$. Recall that a signed/weighted subgraph $C$ is \emph{Harary-balanced} if there exists a gauge $\tau\in\{\pm 1\}^C$ such that $\tau_u\tau_v J_{uv}=|J_{uv}|$ for all $u,v\in C$ (equivalently, every cycle in $C$ has positive sign product).
+
+\begin{theorem}[Universal $\ell^1$-Degree Ceiling and Harary-Balanced Bipartite Rigidity]\label{thm:degree-ceiling}
+Let $(V,E,J)$ be any finite weighted/signed graph with maximum $\ell^1$-degree $D:=\max_{v\in V}\deg_1(v)>0$.
+\begin{enumerate}
+\item \textbf{Heterogeneous-rate $\ell^1$-degree bound:} For arbitrary local rates $\gamma\in(0,\infty)^n$, define the $\gamma$-weighted $\ell^1$-degree $D_\gamma:=\max_{a\in V}\gamma_a^{-1}\sum_{r\in V}\gamma_r|J_{ra}|$. Then
+\begin{equation}\label{eq:het-degree-ceiling}
+\kappa_{\mathrm{ent}}(G,J,\gamma) \;\le\; \sqrt{\frac{D\,D_\gamma^2}{D+D_\gamma}}.
+\end{equation}
+\item \textbf{Uniform-rate ceiling and exact Harary-balanced bipartite rigidity:} For uniform rates $\gamma_v\equiv\gamma>0$ ($D_\gamma=D$),
+\begin{equation}\label{eq:degree-ceiling}
+\kappa_{\mathrm{ent}}(G,J) \;\le\; \frac{D}{\sqrt{2}},
+\end{equation}
+with exact equality $\kappa_{\mathrm{ent}}(G,J)=D/\sqrt{2}$ \textbf{if and only if} $(G,J)$ contains a connected component $C$ that is Harary-balanced, bipartite, and $\ell^1$-regular of degree $D$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Define $g_u(w):=(\sqrt{u^2+w^2}-u)/w=\frac{w}{\sqrt{u^2+w^2}+u}$ for $w>0$ ($g_u(0):=0$) and $u>0$. Since $\frac{d}{dw}g_u(w)=\frac{u^2}{\sqrt{u^2+w^2}(\sqrt{u^2+w^2}+u)^2}>0$ (algebraic core in Lean \texttt{thm08}), $g_u$ is strictly increasing on $[0,\infty)$.
+
+\emph{Part~1:} Set $\lambda_*:=\sqrt{\frac{D D_\gamma^2}{D+D_\gamma}}$ and $u_*:=\lambda_*/2>0$. Squaring verifies $(u_*+\frac{2D}{D_\gamma}u_*)^2=u_*^2+D^2$ (matching Lean \texttt{thm20} with $(a,b)=(D,D_\gamma)$), so $g_{u_*}(D)=\frac{2u_*}{D_\gamma}$. For any cut $(A,\epsilon)$, every $r\in R:=V\setminus A$ satisfies $|w_r|\le\deg_1(r)\le D$, and summing weighted by $\gamma_r$ yields $\sum_{r\in R}\gamma_r|w_r|\le\sum_{a\in A}\sum_{r\in R}\gamma_r|J_{ra}|\le\sum_{a\in A}\gamma_a D_\gamma=\Gamma_A D_\gamma$. Hence
+\begin{equation}\label{eq:4line-ceiling}
+\sum_{r\in R}\gamma_r\!\left(\sqrt{u_*^2+w_r^2}-u_*\right)
+= \sum_{r\in R_{\mathrm{eff}}}\gamma_r|w_r|\,g_{u_*}(|w_r|)
+\le g_{u_*}(D)\sum_{r\in R}\gamma_r|w_r|
+\le \frac{2u_*}{D_\gamma}\cdot\Gamma_A D_\gamma = 2\Gamma_A u_*.
+\end{equation}
+Thus $F_{(+,\dots,+)}(\lambda_*)\le 0$; since $F_{(+,\dots,+)}$ is strictly decreasing (Theorem~\ref{thm:spin-product}), $\lambda_{\max}(S_{A,\epsilon})\le\lambda_*$, proving~\eqref{eq:het-degree-ceiling}.
+
+\emph{Part~2:} Setting $\gamma_v\equiv 1$ gives $D_\gamma=D$, $\Gamma_A=p$, $u_*=\frac{D}{2\sqrt{2}}$, $\lambda_*=\frac{D}{\sqrt{2}}$ (Lean \texttt{thm07}), and~\eqref{eq:degree-ceiling}. For the equality characterization:
+($\Leftarrow$) Suppose $C=L\sqcup R_C$ is a Harary-balanced, bipartite, $D$-$\ell^1$-regular connected component with balancing gauge $\tau\in\{\pm 1\}^C$. Since $D>0$, both $L$ and $R_C$ are nonempty, and double-counting $\sum_{a\in L}\sum_{r\in R_C}|J_{ar}|=D|L|=D|R_C|$ forces $|L|=|R_C|=p\ge 1$. Taking $A=L$ and $\epsilon=\tau|_L$ gives $|w_r|=D$ for all $r\in R_C$ and $w_r=0$ for $r\notin C$, so~\eqref{eq:4line-ceiling} holds with equality (Lean \texttt{thm10}) and $\lambda_{\max}(S_{L,\tau|_L})=D/\sqrt{2}$.
+
+($\Rightarrow$) Conversely, if $\lambda_{\max}(S_{A,\epsilon})=D/\sqrt{2}$ for some cut $(A,\epsilon)$, then every inequality in~\eqref{eq:4line-ceiling} must be an equality:
+(i) $\sum_{a\in A}\deg_1(a)=pD$ forces $\deg_1(a)=D$ for all $a\in A$;
+(ii) $\sum_{r\in R}\sum_{a\in A}|J_{ra}|=\sum_{a\in A}\deg_1(a)$ forces $J_{aa'}=0$ for all $a,a'\in A$ ($A$ is independent);
+(iii) $|\sum_{a\in A}J_{ra}\epsilon_a|=\sum_{a\in A}|J_{ra}|$ for all $r\in R$ forces $R_{\mathrm{eff}}=N(A)$ (the exact neighborhood of $A$) and $\epsilon_a\eta_r J_{ra}=|J_{ra}|$ where $\eta_r:=\sgn(w_r)$;
+(iv) strict monotonicity of $g_{u_*}$ forces $|w_r|=D$ for every $r\in R_{\mathrm{eff}}$, which together with $|w_r|\le\deg_1(r)\le D$ forces $\deg_1(r)=D$ and $J_{rv}=0$ for all $v\notin A$.
+Hence $A\sqcup R_{\mathrm{eff}}$ is a union of connected components of $(G,J)$, every edge inside it connects $A$ to $R_{\mathrm{eff}}$, every vertex has $\ell^1$-degree $D$, and the gauge $(\epsilon,\eta)$ makes every edge non-negative. Any connected component $C\subseteq A\sqcup R_{\mathrm{eff}}$ satisfies all three conditions.
+\end{proof}
+
+\begin{corollary}[Exact Ferromagnetic Bipartite Law and Strict Frustration Drop]\label{cor:ferro-bip}
+Every ferromagnetic ($J_{uv}\equiv 1$) $d$-regular bipartite graph $G$---including every $d$-dimensional hypercube $Q_d^+$, every even torus $\mathbb{Z}_{2L_1}\times\cdots\times\mathbb{Z}_{2L_k}$, every balanced complete bipartite graph $K_{d,d}^+$, and every $d$-regular bipartite expander---satisfies the exact equality $\kappa_{\mathrm{ent}}(G^+)=\frac{d}{\sqrt{2}}$. Conversely, flipping any set of edge signs that creates at least one frustrated cycle on a connected $d$-regular bipartite graph strictly drops $\kappa_{\mathrm{ent}}(G,\sigma)<\frac{d}{\sqrt{2}}$; and every connected non-bipartite $d$-regular graph (e.g.\ $K_{d+1}$ for $d\ge 2$, Lean \texttt{thm09}, odd cycles, or Petersen) satisfies $\kappa_{\mathrm{ent}}(G,\sigma)<\frac{d}{\sqrt{2}}$ for every signing $\sigma$.
+\end{corollary}
+
+% ============================================================================
+\section{Theorem 3: Universal Spectral-Radius Master Bound and Orthogonal Star-Floor Saturation}
+% ============================================================================
+
+Theorem~\ref{thm:degree-ceiling} proves that frustration strictly drops $\kappa_{\mathrm{ent}}$ below $\frac{d}{\sqrt{2}}$. How far can frustration suppress cooperative entanglement collapse? On any graph with $J_{uv}\in\{\pm 1\}$ and maximum degree $\Delta$, testing a single-vertex cut $A=\{v\}$ ($p=1$) always gives the 1-body Star lower floor $\kappa_{\mathrm{ent}}(G,\sigma)\ge\frac{\Delta}{\sqrt{\Delta+1}}$. Remarkably, Theorem~\ref{thm:spin-product}'s concave sandwich coupled with the signed adjacency operator norm $\|J\|_{\mathrm{op}}$ shows that orthogonal signings annihilate \emph{all} multi-qubit GHZ amplification and pin $\kappa_{\mathrm{ent}}$ identically to this 1-body Star floor across three infinite classical families.
+
+\begin{theorem}[Universal Spectral-Radius Master Bound, Orthogonal Star-Floor Saturation, and Spin-Glass Confinement]\label{thm:spectral-master}
+Let $(V,E,J)$ be any finite weighted/signed graph on $n=|V|$ vertices with combinatorial maximum degree $\Delta:=\max_v|\{u:J_{vu}\neq 0\}|$ and signed adjacency operator norm $\|J\|_{\mathrm{op}}=\max_{\|x\|_2=1}\|Jx\|_2$.
+\begin{enumerate}
+\item \textbf{Universal spectral-radius master bound:} For every cut $A\subsetneq V$ of size $p=|A|\ge 1$ and every $\epsilon\in\{\pm 1\}^A$,
+\begin{equation}\label{eq:spectral-cut}
+\lambda_{\max}(S_{A,\epsilon}) \;\le\; \min\!\left(\sqrt{\frac{\Delta}{\Delta+1}},\;\sqrt{\frac{n-p}{n}}\right)\|J\|_{\mathrm{op}}.
+\end{equation}
+In particular, $\max_{v\in V}\lambda_+(1,J_{v,\cdot})\le\kappa_{\mathrm{ent}}(G,J)\le\min\!\left(\sqrt{\frac{\Delta}{\Delta+1}},\sqrt{\frac{n-1}{n}}\right)\|J\|_{\mathrm{op}}$.
+\item \textbf{Exact Star-floor saturation for all Hadamard bipartite graphs $K_{d,d}^{H_d}$:} For every $d\times d$ Hadamard matrix $H_d\in\{\pm 1\}^{d\times d}$ ($H_d^\top H_d=d I_d$), the signed bipartite graph $K_{d,d}^{H_d}$ satisfies
+\begin{equation}\label{eq:hadamard-sat}
+\kappa_{\mathrm{ent}}(K_{d,d}^{H_d}) = \frac{d}{\sqrt{d+1}},
+\qquad
+\frac{\kappa_{\mathrm{ent}}(K_{d,d}^+)}{\kappa_{\mathrm{ent}}(K_{d,d}^{H_d})} = \sqrt{\frac{d+1}{2}} \;\longrightarrow\; \infty.
+\end{equation}
+\item \textbf{Exact Star-floor saturation for all $d$-dimensional $\pi$-flux hypercubes $Q_d^\pi$:} For every $d\ge 1$, endow $Q_d$ ($V=\{0,1\}^d$) with the Jordan--Wigner $\pi$-flux signing $\sigma(x,x\oplus e_j):=(-1)^{\sum_{i<j}x_i}$ (holonomy $-1$ on every $4$-face). Then $(A_{Q_d^\pi})^2=d I_{2^d}$ and
+\begin{equation}\label{eq:qd-pi-sat}
+\kappa_{\mathrm{ent}}(Q_d^\pi) = \frac{d}{\sqrt{d+1}},
+\qquad
+\frac{\kappa_{\mathrm{ent}}(Q_d^+)}{\kappa_{\mathrm{ent}}(Q_d^\pi)} = \sqrt{\frac{d+1}{2}} \;\longrightarrow\; \infty.
+\end{equation}
+\item \textbf{Exact Star-floor saturation for all Paley and symmetric Conference signed complete graphs $K_n^\sigma$:} Let $K_n^\sigma$ be any signed complete graph whose signed adjacency matrix satisfies $\|A_\sigma\|_{\mathrm{op}}\le\sqrt{n}$---in particular, every Paley Seidel matrix ($n=q\equiv 1\pmod 4$ prime power, $A_\sigma^2=q I_q-\mathbf{1}\mathbf{1}^\top$) and every symmetric Conference matrix ($A_\sigma^2=(n-1)I_n$). Then
+\begin{equation}\label{eq:paley-sat}
+\kappa_{\mathrm{ent}}(K_n^\sigma) = \frac{n-1}{\sqrt{n}},
+\qquad
+\frac{\kappa_{\mathrm{ent}}(K_n^+)}{\kappa_{\mathrm{ent}}(K_n^\sigma)} \sim \frac{2}{3\sqrt{3}}\sqrt{n} \;\longrightarrow\; \infty.
+\end{equation}
+\item \textbf{Universal Ramanujan barrier and spin-glass ground-state confinement:}
+\begin{itemize}
+\item[(a)] Every $d$-regular bipartite graph $G$ admits a signing $\sigma:E\to\{\pm 1\}$ satisfying
+\begin{equation}\label{eq:ramanujan-barrier}
+\frac{d}{\sqrt{d+1}} \;\le\; \kappa_{\mathrm{ent}}(G,\sigma) \;\le\; 2\sqrt{\frac{d(d-1)}{d+1}} \;<\; 2\sqrt{d},
+\end{equation}
+suppressing the ferromagnetic ceiling $\frac{d}{\sqrt{2}}$ by $\Omega(\sqrt{d})$ for all $d\ge 6$.
+\item[(b)] For every weighted/signed graph $(G,J)$ with Ising spin-glass ground-state energy $E_{\mathrm{SG}}(G,J):=\max_{\sigma\in\{\pm 1\}^n}\sum_{\{u,v\}\in E}J_{uv}\sigma_u\sigma_v>0$,
+\begin{equation}\label{eq:spinglass-lb}
+\kappa_{\mathrm{ent}}(G,J) \;\ge\; \max_{1\le p\le n-1}\frac{2\sqrt{p}\,(n-p)}{n^{3/2}(n-1)}\,E_{\mathrm{SG}}(G,J)
+\;\sim\; \frac{4}{3\sqrt{3}\,(n-1)}\,E_{\mathrm{SG}}(G,J),
+\end{equation}
+which is asymptotically sharp on $K_n^+$ to the exact constant $\frac{2}{3\sqrt{3}}$. On the Sherrington--Kirkpatrick (SK) random signed complete graph $K_n^{\mathrm{SK}}$ ($J_{uv}\in\{\pm 1\}$ i.i.d.\ Rademacher), combining the Star floor with Wigner spectral-norm concentration yields $(1-o(1))\sqrt{n}\le\kappa_{\mathrm{ent}}(K_n^{\mathrm{SK}})\le(2+o(1))\sqrt{n}$ with probability $1-o(1)$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1:} Let $x=\mathbf{1}_{A,\epsilon}\in\{-1,0,1\}^V$ be supported on $A$ with $x_a=\epsilon_a$, so $\|x\|_2^2=p$. Then $w_r=(Jx)_r$ for $r\in R=V\setminus A$, whence
+\[
+W_2(A,\epsilon) = \sum_{r\in R}(Jx)_r^2 \le \|Jx\|_2^2 \le \|J\|_{\mathrm{op}}^2\,\|x\|_2^2 = \|J\|_{\mathrm{op}}^2\,p.
+\]
+Moreover, the number of active boundary vertices satisfies both $m_{\mathrm{eff}}\le |R|=n-p$ and $m_{\mathrm{eff}}\le\sum_{a\in A}\deg(a)\le p\Delta$. Because $t\mapsto\frac{t}{p+t}$ is strictly increasing on $t\ge 0$ (Lean \texttt{thm11}), Theorem~\ref{thm:spin-product}(2) gives
+\begin{align*}
+\lambda_{\max}(S_{A,\epsilon})^2
+&\le \frac{m_{\mathrm{eff}}\,W_2(A,\epsilon)}{p(p+m_{\mathrm{eff}})}
+\le \frac{m_{\mathrm{eff}}}{p+m_{\mathrm{eff}}}\,\|J\|_{\mathrm{op}}^2 \\
+&\le \min\!\left(\frac{p\Delta}{p+p\Delta},\;\frac{n-p}{n}\right)\|J\|_{\mathrm{op}}^2
+= \min\!\left(\frac{\Delta}{\Delta+1},\;\frac{n-p}{n}\right)\|J\|_{\mathrm{op}}^2,
+\end{align*}
+proving~\eqref{eq:spectral-cut}.
+
+\emph{Part~2:} For $K_{d,d}^{H_d}$, $J=\begin{pmatrix}0 & H_d\\ H_d^\top & 0\end{pmatrix}$ satisfies $J^2=d I_{2d}$, so $\|J\|_{\mathrm{op}}=\sqrt{d}$ and $\Delta=d$. Part~1 gives $\kappa_{\mathrm{ent}}(K_{d,d}^{H_d})\le\sqrt{\frac{d}{d+1}}\sqrt{d}=\frac{d}{\sqrt{d+1}}$ (Lean \texttt{thm12}; for $p\ge 2$, $\frac{2d-p}{2d}\cdot d=\frac{2d-p}{2}\le d-1<\frac{d^2}{d+1}$ strictly, Lean \texttt{thm13}), matching the $p=1$ Star lower bound $\frac{d}{\sqrt{d+1}}$. Together with Corollary~\ref{cor:ferro-bip} ($\kappa_{\mathrm{ent}}(K_{d,d}^+)=\frac{d}{\sqrt{2}}$), this yields~\eqref{eq:hadamard-sat} (Lean \texttt{thm15}).
+
+\emph{Part~3:} On $Q_d^\pi$, check any $4$-face spanned by $i<j$ from $x\in\{0,1\}^d$: the four edge signs multiply to $(-1)^{\sum_{k<i}x_k}\cdot(-1)^{1+\sum_{k<j}x_k}\cdot(-1)^{\sum_{k<i}x_k}\cdot(-1)^{\sum_{k<j}x_k}=-1$, so every $4$-face carries $\pi$-flux. On $(\mathbb{C}^2)^{\otimes d}$ with computational basis $|x\rangle$, the signed adjacency operator is identically the Jordan--Wigner Clifford sum $A_{Q_d^\pi}=\sum_{j=1}^d\Gamma_j$, where $\Gamma_j:=Z_1\cdots Z_{j-1}X_j I_{j+1}\cdots I_d$. Since $\Gamma_j^2=I_{2^d}$ and $\Gamma_i\Gamma_j+\Gamma_j\Gamma_i=0$ for $i\neq j$, we obtain $(A_{Q_d^\pi})^2=\sum_{j=1}^d\Gamma_j^2=d I_{2^d}$, whence $\|A_{Q_d^\pi}\|_{\mathrm{op}}=\sqrt{d}$. Part~1 with $\Delta=d$ gives $\kappa_{\mathrm{ent}}(Q_d^\pi)\le\frac{d}{\sqrt{d+1}}$, matching the $p=1$ Star floor and proving~\eqref{eq:qd-pi-sat}.
+
+\emph{Part~4:} First verify that Paley Seidel matrices satisfy $\|A_\sigma\|_{\mathrm{op}}=\sqrt{q}$: for a prime power $q\equiv 1\pmod 4$ with quadratic character $\chi$ on $\mathbb{F}_q^\times$, set $(A_\sigma)_{xy}=\chi(x-y)$ ($x\neq y$) and $0$ on the diagonal. Since $-1$ is a square in $\mathbb{F}_q^\times$, $A_\sigma$ is symmetric and $A_\sigma\mathbf{1}=0$. Clearly $(A_\sigma^2)_{xx}=q-1$, while for $x\neq y$, substituting $z-x=(y-x)t$ gives $(A_\sigma^2)_{xy}=\sum_{z\neq x,y}\chi(z-x)\chi(z-y)=\sum_{t\neq 0,1}\chi(t(t-1))=\sum_{t\neq 0,1}\chi(1-t^{-1})=-1$ (as $u=1-t^{-1}$ ranges over $\mathbb{F}_q\setminus\{0,1\}$ and $\sum_{u\neq 0}\chi(u)=0$, $\chi(1)=1$). Thus $A_\sigma^2=qI_q-\mathbf{1}\mathbf{1}^\top$, whose eigenvalues are $0$ and $q$, so $\|A_\sigma\|_{\mathrm{op}}=\sqrt{q}=\sqrt{n}$. For any symmetric Conference matrix ($A_\sigma^2=(n-1)I_n$), $\|A_\sigma\|_{\mathrm{op}}=\sqrt{n-1}<\sqrt{n}$. Now for any cut $A$ of size $p\ge 2$,~\eqref{eq:spectral-cut} yields
+\[
+\lambda_{\max}(S_{A,\epsilon})^2 \le \frac{n-p}{n}\|A_\sigma\|_{\mathrm{op}}^2 \le n-p \le n-2 < n-2+\frac{1}{n} = \frac{(n-1)^2}{n}
+\]
+(Lean \texttt{thm14}), while $p=1$ attains $\frac{(n-1)^2}{n}$ exactly, proving~\eqref{eq:paley-sat}. (For ferromagnetic $K_n^+$, every $p$-cut has uniform $w_r=p$ on $n-p$ vertices, giving $\kappa_{\mathrm{ent}}(K_n^+)=\max_p\sqrt{p(n-p)^2/n}\sim\frac{2}{3\sqrt{3}}n$ by Lean \texttt{thm18}--\texttt{thm19}.)
+
+\emph{Part~5:} (a) By the Marcus--Spielman--Srivastava theorem~\cite{MSS2015}, every $d$-regular bipartite graph $G$ admits a signing $\sigma$ with $\|A_\sigma\|_{\mathrm{op}}\le 2\sqrt{d-1}$; inserting this into~\eqref{eq:spectral-cut} with $\Delta=d$ yields~\eqref{eq:ramanujan-barrier} (beating $d/\sqrt{2}$ strictly for all $d\ge 6$, Lean \texttt{thm16}).
+(b) Fix $\sigma^*\in\{\pm 1\}^n$ attaining $E_{\mathrm{SG}}(G,J)>0$ and any $p\in\{1,\dots,n-1\}$. Averaging over a uniformly random $p$-subset $A\subset V$, each unordered edge $\{u,v\}$ crosses $(A,V\setminus A)$ with probability $\frac{2p(n-p)}{n(n-1)}$, so there exists $A$ ($|A|=p$) with
+\[
+W_1(A,\sigma^*|_A) \ge \sum_{r\notin A}\sigma^*_r\sum_{a\in A}J_{ra}\sigma^*_a \ge \frac{2p(n-p)}{n(n-1)}E_{\mathrm{SG}}(G,J).
+\]
+Theorem~\ref{thm:spin-product}(2)'s convex lower bound $\lambda_{\max}(S_{A,\sigma^*|_A})\ge\frac{W_1}{\sqrt{p(p+m_{\mathrm{eff}})}}\ge\frac{W_1}{\sqrt{pn}}$ gives~\eqref{eq:spinglass-lb}, whose optimal $p=\lfloor(n+1)/3\rfloor$ factor $\frac{4}{3\sqrt{3}(n-1)}$ matches $\kappa_{\mathrm{ent}}(K_n^+)$ identically when $E_{\mathrm{SG}}(K_n^+)=\frac{n(n-1)}{2}$ (Lean \texttt{thm17}--\texttt{thm18}). Finally, for $K_n^{\mathrm{SK}}$, the Star floor gives $\kappa_{\mathrm{ent}}\ge\frac{n-1}{\sqrt{n}}=(1-o(1))\sqrt{n}$, while Wigner's semicircle norm concentration ($\|J^{\mathrm{SK}}\|_{\mathrm{op}}=(2+o(1))\sqrt{n}$ w.h.p.~\cite{FurediKomlos1981}) inserted into~\eqref{eq:spectral-cut} gives $\kappa_{\mathrm{ent}}\le(2+o(1))\sqrt{n}$.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 4: Exact \texorpdfstring{$K_{a,b}^+$}{K\_\{a,b\}+} Law and Sharp \texorpdfstring{$K_{2,m}^{(k)}$}{K\_\{2,m\}\^(k)} Frustration Phase Transition}
+% ============================================================================
+
+Theorem~\ref{thm:degree-ceiling} settles balanced $K_{d,d}^+$, while unbalanced complete bipartite graphs $K_{a,b}^+$ ($1\le a<b$) have $\kappa_{\mathrm{ent}}<\frac{b}{\sqrt{2}}$ and mixed cuts $(p_1,p_2)$ that do not reduce to single-spin $SU(2)$ blocks. Using $g_u(w)$ from Theorem~\ref{thm:spin-product}, we now give a four-line proof of the exact formula for \emph{all} $K_{a,b}^+$, and then solve \emph{every} gauge class of signed $K_{2,m}$ in closed form.
+
+\begin{theorem}[Exact Complete Bipartite Law and Sharp $K_{2,m}^{(k)}$ Frustration Phase Transition]\label{thm:kab-k2m}
+\begin{enumerate}
+\item \textbf{Exact equality for all ferromagnetic $K_{a,b}^+$ ($1\le a\le b$):}
+\begin{equation}\label{eq:kab-exact}
+\kappa_{\mathrm{ent}}(K_{a,b}^+) = \sqrt{\frac{a\,b^2}{a+b}},
+\end{equation}
+attained at the pure smaller-side cut $A=L$ ($|L|=a$), which strictly dominates every mixed cut ($p_1\ge 1,p_2\ge 1$).
+\item \textbf{Complete gauge classification and exact solution of all signed $K_{2,m}$ ($m\ge 2$):} Every signing $\sigma$ of $K_{2,m}$ ($L=\{0,1\}$, $R=\{1,\dots,m\}$) is gauge-equivalent to $K_{2,m}^{(k)}$ having all $+1$ edges at vertex $0$ and $k\in\{0,1,\dots,\lfloor m/2\rfloor\}$ negative edges (and $r:=m-k$ positive edges) at vertex $1$. For \emph{every} $m\ge 2$ and \emph{every} $0\le k\le\lfloor m/2\rfloor$,
+\begin{equation}\label{eq:k2m-exact}
+\kappa_{\mathrm{ent}}(K_{2,m}^{(k)}) = \max\!\left(\frac{m}{\sqrt{m+1}},\;\sqrt{\frac{2r^2}{r+2}}\right),
+\qquad r=m-k.
+\end{equation}
+The two branches cross at the critical majority count
+\begin{equation}\label{eq:k2m-rc}
+r_c(m) := \frac{m^2+m\sqrt{m^2+16m+16}}{4(m+1)}
+\end{equation}
+(attaining the exact rational threshold $r_c(5)=10/3$ at $m=5$, discriminant $121=11^2$), which for \textbf{every $m\ge 9$} lies strictly inside the $O(1)$ band
+\begin{equation}\label{eq:k2m-band}
+\frac{m}{2}+1 < r_c(m) < \frac{m}{2}+\frac{3}{2},
+\qquad
+r_c(m)=\frac{m}{2}+\frac{3}{2}-\frac{15}{2m}+O(m^{-2}),
+\qquad
+\lim_{m\to\infty}\frac{k_c(m)}{m}=\frac{1}{2}.
+\end{equation}
+Thus for all $m\ge 9$, the Star phase wins if and only if $k\in\{\frac{m}{2}-1,\frac{m}{2}\}$ (even $m$) or $k=\frac{m-1}{2}$ (odd $m$, strictly maximal frustration only).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1 (Four-line proof):} For $K_{a,b}^+$ ($1\le a\le b$), by Perron--Frobenius (entrywise monotonicity in $|w_r|$), the maximum on any cut $A=A_1\sqcup A_2$ ($|A_1|=p_1$, $|A_2|=p_2$, $p=p_1+p_2\ge 1$, $m_1=a-p_1$, $m_2=b-p_2$) occurs at $\epsilon\equiv +1$, with $m_1$ weights $w_r=p_2$ and $m_2$ weights $w_r=p_1$. Set $u_*:=\frac{1}{2}\sqrt{\frac{ab^2}{a+b}}$. Direct squaring verifies two exact identities (Lean \texttt{thm20}--\texttt{thm21}):
+\begin{align*}
+\left(u_*+\frac{2a}{b}u_*\right)^2 - (u_*^2+a^2) &= 0
+\;\implies\; g_{u_*}(a) = \frac{2u_*}{b},\\
+\left(u_*+\frac{2b}{a}u_*\right)^2 - (u_*^2+b^2) &= b^2\!\left(\frac{b}{a}-1\right) \ge 0
+\;\implies\; g_{u_*}(b) \le \frac{2u_*}{a}.
+\end{align*}
+Since $0\le p_2\le b$, $0\le p_1\le a$, and $g_{u_*}$ is increasing on $[0,\infty)$, we obtain (Lean \texttt{thm22}):
+\begin{align*}
+\sum_{r\in R}\!\left(\sqrt{u_*^2+w_r^2}-u_*\right)
+&= m_1 p_2\, g_{u_*}(p_2) + m_2 p_1\, g_{u_*}(p_1)
+\le (a-p_1)p_2\, g_{u_*}(b) + (b-p_2)p_1\, g_{u_*}(a)\\
+&\le (a-p_1)p_2\,\frac{2u_*}{a} + (b-p_2)p_1\,\frac{2u_*}{b} \\
+&= 2u_*\!\left[p_1+p_2 - p_1 p_2\!\left(\frac{1}{a}+\frac{1}{b}\right)\right] \le 2(p_1+p_2)u_*,
+\end{align*}
+strictly whenever $p_1 p_2>0$. Equality holds at $(p_1,p_2)=(a,0)$ (and at $(0,b)$ iff $a=b$, Lean \texttt{thm23}), proving~\eqref{eq:kab-exact}.
+
+\emph{Part~2:} Flipping the sign gauge on each $r\in R$ to make $J_{0r}=+1$ reduces any signing of $K_{2,m}$ to $K_{2,m}^{(k)}$ (replacing $1\mapsto -1$ on vertex $1$ swaps $k\leftrightarrow m-k$, so $0\le k\le\lfloor m/2\rfloor$ is canonical). Denote $T_*:=\max\!\left(\frac{m}{\sqrt{m+1}},\sqrt{\frac{2r^2}{r+2}}\right)$, which is attained by $A=\{0\}$ (Star $S_m$) and $A=\{0,1\},\epsilon=(+,+)$ (giving $r$ active vertices of weight $2$ and $k$ of weight $0$, hence $\lambda^2=\frac{r^2\cdot 4}{2(2+r)}=\frac{2r^2}{r+2}$). We check all three cut classes $p_1=|A\cap L|\in\{0,1,2\}$:
+\begin{itemize}
+\item \emph{Case $p_1=2$ ($A=\{0,1\}\cup B$, $|B|=p_2\ge 0$):} Every remaining vertex in $R\setminus B$ has $|w_r|\in\{0,2\}$, with $r'\le r$ active vertices for $\epsilon=(+,+)$ and $k'\le k\le r$ active vertices for $\epsilon=(+,-)$. Because $F_{(+,\dots,+)}^{(p',r')}(\lambda)=r'(\sqrt{\lambda^2/4+4}-\lambda/2)-p'\lambda\le r(\sqrt{\lambda^2/4+4}-\lambda/2)-2\lambda=F_{(+,\dots,+)}^{(2,r)}(\lambda)$ for all $\lambda\ge 0$ whenever $p'=2+p_2\ge 2$ and $r'\le r$, strict monotonicity of $F_+$ yields $\lambda_{\max}\le\sqrt{2r^2/(r+2)}\le T_*$.
+\item \emph{Case $p_1=1$ ($A=\{0\}\cup B$ or $\{1\}\cup B$, $|B|=p_2\ge 1$):} Set $u_S:=\frac{m}{2\sqrt{m+1}}$. On $R\setminus B$ ($m-p_2$ vertices), $|w_r|=1$, and exact calibration gives $\sqrt{u_S^2+1}-u_S=\frac{2u_S}{m}$ (Lean \texttt{thm25}). On the single remaining vertex of $L$, $|w|\le p_2$, so $\sqrt{u_S^2+w^2}-u_S<p_2<2p_2 u_S$ because $2u_S=\frac{m}{\sqrt{m+1}}>1$ for all $m\ge 2$ (Lean \texttt{thm26}). Summing gives $\sum(\sqrt{u_S^2+w_r^2}-u_S)<2u_S(1-\frac{p_2}{m})+2p_2 u_S<2(1+p_2)u_S$, so $\lambda_{\max}<2u_S\le T_*$.
+\item \emph{Case $p_1=0$ ($A\subseteq R$, $|A|=p_2\in\{1,\dots,m\}$):} Only $\{0,1\}$ are active, with $|w_0|,|w_1|\le p_2$, so $\lambda_{\max}^2\le\lambda_+(p_2;(p_2,p_2))^2=4p_2/(p_2+2)\le 4m/(m+2)$.
+For all $m\ge 4$, $m^2/(m+1)-4m/(m+2)=m(m^2-2m-4)/((m+1)(m+2))>0$ (Lean \texttt{thm24}), so $\lambda_{\max}<T_*$ immediately.
+For $m=3$: if $p_2\le 2$, $4p_2/(p_2+2)\le 2<9/4\le T_*^2$; if $p_2=3$ and $k=0$, $12/5<18/5=T_*^2$; if $p_2=3$ and $k=1$, letting $s_a$ ($|s_a|\le 2$) and $s_b$ ($|s_b|\le 1$) be the sign sums on the $2$ positive and $1$ negative vertices, $w_0^2+w_1^2=(s_a+s_b)^2+(s_a-s_b)^2=2(s_a^2+s_b^2)\le 10$, so Theorem~\ref{thm:spin-product}(2) gives $\lambda_{\max}^2\le(2\cdot 10)/(3\cdot 5)=4/3<9/4=T_*^2$.
+For $m=2$: if $k=0$, $4p_2/(p_2+2)\le 2=T_*^2$; if $k=1$, $p_2=2$ gives $w_0^2+w_1^2\le 2(1+1)=4$, so $\lambda_{\max}^2\le(2\cdot 4)/(2\cdot 4)=1<4/3=T_*^2$ (Lean \texttt{thm28}).
+\end{itemize}
+This proves~\eqref{eq:k2m-exact}. Finally, $\frac{2r^2}{r+2}>\frac{m^2}{m+1}\iff Q(m,r):=2(m+1)r^2-m^2 r-2m^2>0$, whose positive root is~\eqref{eq:k2m-rc} (Lean \texttt{thm27}, \texttt{thm34}). Evaluating $2Q(m,\frac{m+3}{2})=15m+9>0$ for all $m\ge 1$ and $2Q(m,\frac{m+2}{2})=-(m^2-8m-4)<0$ for all $m\ge 9$ (Lean \texttt{thm29}) establishes the razor-sharp $O(1)$ band~\eqref{eq:k2m-band}.
+\end{proof}
+
+% ============================================================================
+\section{Theorem 5: Finite-\texorpdfstring{$\Omega$}{Omega} Positivity Threshold and Star-vs-GHZ Scale Reversal}
+% ============================================================================
+
+For unital local depolarizing semigroups~\eqref{eq:dep} ($\gamma_v\equiv\gamma>0$), Proposition~\ref{prop:reduction}(1) provides the \emph{exact} finite-$\Omega$ curvature operator $\Curv_f(\mathcal{L}_{\Omega,\mathrm{dep}}^*)=H_\infty^{(n)}+\Omega\,S_{\mathrm{ent}}(G,J)$ for all $\Omega\in\mathbb{R}$ and all $f\in\FPetz$. On each cut block $(A,\epsilon)$,
+\begin{equation}\label{eq:finite-block}
+\Curv_f(\mathcal{L}_{\Omega,\mathrm{dep}}^*)\big|_{A,\epsilon}
+= \gamma D_A + \Omega D_A^{-1/2} X_w D_A^{-1/2}
+= D_A^{-1/2}\!\left(\gamma D_A^2 + \Omega X_w\right)D_A^{-1/2},
+\end{equation}
+which reveals a striking scale reversal between the onset of curvature loss at finite $\Omega$ and the asymptotic collapse slope $\kappa_{\mathrm{ent}}$ at large $|\Omega|$.
+
+\begin{theorem}[Exact Finite-$\Omega$ Positivity Threshold and Star-vs-GHZ Scale Reversal]\label{thm:finite-omega}
+Let $(V,E,J)$ be any finite weighted/signed graph with at least one nonzero edge and uniform depolarizing rate $\gamma>0$. For each cut $(A,\epsilon)$, define $B_{A,\epsilon}:=D_A^{-1}X_w D_A^{-1}$.
+\begin{enumerate}
+\item \textbf{Exact positivity threshold and universal two-sided bounds:} Positive entropic Ricci curvature $\kappa_f(\Omega)\ge 0$ holds if and only if $|\Omega|\le\Omega_c(G,J):=\gamma/\max_{A,\epsilon}\lambda_{\max}(B_{A,\epsilon})$, and
+\begin{equation}\label{eq:omegac-bounds}
+\frac{\gamma}{\kappa_{\mathrm{ent}}(G,J)}
+\;\le\;
+\Omega_c(G,J)
+\;\le\;
+\frac{2\gamma}{\max_{v\in V}\sqrt{\sum_{u\in V}J_{vu}^2}}.
+\end{equation}
+On every $d$-regular Clifford/Hadamard/$\pi$-flux/Paley/Conference graph of Theorem~\ref{thm:spectral-master}, this pins $\Omega_c$ within a universal factor of $2$ across all $d$ and $n$: $(\sqrt{d+1}/d)\gamma\le\Omega_c(G,\sigma)\le(2/\sqrt{d})\gamma$.
+\item \textbf{Exact Star-vs-GHZ scale reversal:} On a balanced ferromagnetic biclique $K_{d,d}^+$ ($d\ge 3$):
+\begin{itemize}
+\item[(a)] The 1-body Star cut $A=\{v\}$ ($p=1$) reduces exactly to its $(d+1)$-dimensional symmetric Dicke block $B_{1,d}$ and loses positivity at $\Omega_c^{\mathrm{Star}}(d)=\gamma/\lambda_{\max}(B_{1,d})=\Theta(\gamma d^{-1/2})$, with $\lambda_{\max}(B_{1,d})/\sqrt{d}\to\|T_\infty\|_{\mathrm{op}}$, where $T_\infty$ is the compact tridiagonal Jacobi operator on $\ell^2(\mathbb{Z}_{\ge 0})$ with $(T_\infty)_{r,r+1}=(T_\infty)_{r+1,r}=\frac{1}{(r+2)\sqrt{r+1}}$ ($r\ge 0$), rigorously bounded by $\frac{1}{2}\le\|T_\infty\|_{\mathrm{op}}\le\frac{1}{2}+\frac{1}{3\sqrt{2}}$ (numerically $\|T_\infty\|_{\mathrm{op}}\approx 0.556514$);
+\item[(b)] The macroscopic GHZ cut $A=L$ ($p=d$) satisfies $\lambda_{\max}(B_{d,d})\le\frac{1}{\sqrt{2}}$ and remains strictly positive up to the exact analytic limit
+\begin{equation}\label{eq:ghz-omegac-limit}
+\lim_{d\to\infty}\Omega_c^{\mathrm{GHZ}}(K_{d,d}^+)
+= \gamma\frac{(1+t_*)^2}{2\sqrt{t_*(1-t_*)}}
+= \gamma\sqrt{\frac{51\sqrt{17}-107}{32}}
+\approx 1.796510\,\gamma,
+\end{equation}
+where $t_* := (5-\sqrt{17})/4$, even though the GHZ cut strictly overtakes the Star cut at strong drive ($d/\sqrt{2}>d/\sqrt{d+1}$ for all $d\ge 2$).
+\end{itemize}
+\item \textbf{Closed-form Bernoulli-moment finite-$\Omega$ upper bound:} For every cut $(A,\epsilon)$ with $\lambda:=\lambda_{\max}(S_{A,\epsilon})>0$, evaluating $\Curv_f(\mathcal{L}_{\Omega,\mathrm{dep}}^*)$ on the exact dressed spin-product eigenvector $u_*$ of Theorem~\ref{thm:spin-product} yields
+\begin{equation}\label{eq:bernoulli-ub}
+\kappa_f(\Omega) \;\le\; \gamma\!\left(\mu + \frac{V}{\mu}\right) - |\Omega|\,\lambda,
+\qquad
+\mu := p + \sum_{r\in R} q_r, \quad V := \sum_{r\in R} q_r(1-q_r),
+\end{equation}
+where $q_r:=\frac{1}{2}\!\left(1-\frac{\lambda/2}{\sqrt{\lambda^2/4+w_r^2}}\right)\in[0,\frac{1}{2})$. On any balanced $d$-regular ferromagnetic bipartite graph ($A=L$, $p=n/2$), $q_r\equiv\frac{1}{3}$ identically, giving $\kappa_f(\Omega)\le\gamma(\frac{2}{3}n+\frac{1}{6})-|\Omega|\frac{d}{\sqrt{2}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~1:} From~\eqref{eq:finite-block}, $\Curv_f(\mathcal{L}_{\Omega,\mathrm{dep}}^*)|_{A,\epsilon}\succeq 0\iff \gamma I+\Omega B_{A,\epsilon}\succeq 0$ (via congruence by $D_A^{-1/2}$). Since $\spec(B_{A,\epsilon})=-\spec(B_{A,\epsilon})$, positivity holds across all blocks iff $|\Omega|\le\gamma/\max_{A,\epsilon}\lambda_{\max}(B_{A,\epsilon})$. Because $D_A\succeq pI\succeq I$,
+\[
+\lambda_{\max}(B_{A,\epsilon}) = \max_{\|y\|=1}\langle y, D_A^{-1/2}S_{A,\epsilon}D_A^{-1/2}y\rangle
+\le \frac{\lambda_{\max}(S_{A,\epsilon})}{p} \le \kappa_{\mathrm{ent}}(G,J),
+\]
+yielding the left inequality of~\eqref{eq:omegac-bounds}. For the right inequality, fix $v\in V$, take $A=\{v\}$ ($p=1$, $w_r=J_{vr}$), and compress $B_{\{v\},+}$ to the $2$-dimensional subspace spanned by $|0\rangle^{\otimes R}$ ($D_A=1$) and $\|w\|_2^{-1}\sum_r w_r|e_r\rangle$ ($D_A=2$). The $2\times 2$ compression is $\begin{pmatrix}0 & \|w\|_2/2\\ \|w\|_2/2 & 0\end{pmatrix}$ with top eigenvalue $\frac{1}{2}\|w\|_2$, so $\lambda_{\max}(B_{\{v\},+})\ge\frac{1}{2}\sqrt{\sum_u J_{vu}^2}$ (Lean \texttt{thm30}--\texttt{thm31}).
+
+\emph{Part~2:} For $A=\{v\}$ ($p=1$) on $K_{d,d}^+$, $B_{\{v\},+}=D_A^{-1}X_w D_A^{-1}$ commutes with the $d-1$ inactive vertices ($w_r=0$); fixing $k\in\{0,\dots,d-1\}$ inactive $Z$-factors shifts $D_A\mapsto D_A+kI$, which entrywise decreases the non-negative matrix $D_A^{-1}X_w D_A^{-1}$, so by Perron--Frobenius monotonicity the spectral radius is attained uniquely at $k=0$ (all inactive vertices in state $I$). On the $d$ active neighbors (all $w_r=1$), the resulting $2^d\times 2^d$ matrix is entrywise non-negative, irreducible, and $S_d$-equivariant; by Perron--Frobenius its unique positive principal eigenvector is $S_d$-invariant and therefore lies identically in the $(d+1)$-dimensional symmetric Dicke subspace, where $(B_{1,d})_{r,r+1}=\frac{\sqrt{(r+1)(d-r)}}{(r+1)(r+2)}$. Thus
+\[
+\frac{1}{\sqrt{d}}(B_{1,d})_{r,r+1} = \sqrt{1-\frac{r}{d}}\,(T_\infty)_{r,r+1} \;\longrightarrow\; (T_\infty)_{r,r+1} \qquad (d\to\infty).
+\]
+Since $\sum_{r=0}^\infty(T_\infty)_{r,r+1}^2=\sum_{r=0}^\infty\frac{1}{(r+1)(r+2)^2}<\infty$, $T_\infty$ is Hilbert--Schmidt and $\frac{1}{\sqrt{d}}B_{1,d}\to T_\infty$ in Hilbert--Schmidt norm, proving $\lambda_{\max}(B_{1,d})/\sqrt{d}\to\|T_\infty\|_{\mathrm{op}}$. The $2\times 2$ leading submatrix gives $\|T_\infty\|_{\mathrm{op}}\ge\frac{1}{2}$, while Gershgorin's row-sum bound gives $\|T_\infty\|_{\mathrm{op}}\le\max_{r\ge 0}((T_\infty)_{r-1,r}+(T_\infty)_{r,r+1})=\frac{1}{2}+\frac{1}{3\sqrt{2}}$.
+
+For the macroscopic GHZ cut $A=L$ ($p=d$, $m=d$), all $d$ vertices of $R$ are active with $w_r=d$; by identical $S_d$ Perron--Frobenius symmetry, $\lambda_{\max}(B_{L,+})=\lambda_{\max}(B_{d,d})$ where $(B_{d,d})_{r,r+1}=\frac{d\sqrt{(r+1)(d-r)}}{(d+r)(d+r+1)}$. Setting $t=r/d\in[0,1]$, note that $(r+1)(d-r)\le d^2(\frac{r+1/2}{d})(1-\frac{r+1/2}{d})+\frac{1}{4}$ and $(d+r)(d+r+1)=d^2(1+\frac{r+1/2}{d})^2-\frac{1}{4}$, so $\max_{0\le r<d}(B_{d,d})_{r,r+1}=\max_{t\in[0,1]}\frac{\sqrt{t(1-t)}}{(1+t)^2}+O(d^{-1})$. Differentiating $\frac{t(1-t)}{(1+t)^4}$ gives $2t^2-5t+1=0$, uniquely maximized on $(0,1)$ at $t_*=\frac{5-\sqrt{17}}{4}$, with $\beta_*:=2\frac{\sqrt{t_*(1-t_*)}}{(1+t_*)^2}=\sqrt{\frac{32}{51\sqrt{17}-107}}$. By Cauchy--Schwarz ($2\sum_r c_r x_r x_{r+1}\le 2(\max_r c_r)\sum_r x_r^2$), $\limsup_{d\to\infty}\lambda_{\max}(B_{d,d})\le\beta_*$. Conversely, testing the normalized flat-top packet $\psi_r=L^{-1/2}\mathbf{1}_{|r-\lfloor t_* d\rfloor|\le L/2}$ with $L=\lfloor d^{1/2}\rfloor$ gives $\langle\psi,B_{d,d}\psi\rangle=\beta_*(1-O(d^{-1/2}))$, proving $\lim_{d\to\infty}\lambda_{\max}(B_{d,d})=\beta_*$ and hence~\eqref{eq:ghz-omegac-limit}. Combined with $\Omega_c^{\mathrm{GHZ}}(d)\ge\sqrt{2}\,\gamma$ and $\Omega_c^{\mathrm{Star}}(d)\le\frac{2}{\sqrt{d}}\gamma$, this yields strict scale reversal for all $d\ge 3$ (Lean \texttt{thm32}).
+
+\emph{Part~3:} With $u_*=D_A^{1/2}v_*/\|D_A^{1/2}v_*\|$ and product state $v_*=\bigotimes_{r\in R}|\theta_r,+\rangle$ (where $\cos\theta_r=\frac{\lambda/2}{\sqrt{\lambda^2/4+w_r^2}}$), the diagonal operators $N_r:=\frac{I-\sigma_z^{(r)}}{2}$ are independent Bernoulli($q_r$) random variables under $v_*$, with $q_r=\frac{1-\cos\theta_r}{2}$. Hence $\langle v_*,D_A v_*\rangle=\mu$ and $\langle v_*,D_A^2 v_*\rangle=\mu^2+V$, giving $\langle u_*,D_A u_*\rangle=\mu+\frac{V}{\mu}$. Taking the Rayleigh quotient of $\gamma D_A\pm\Omega S_{A,\epsilon}$ at $u_*$ yields~\eqref{eq:bernoulli-ub}. At $\lambda=\frac{d}{\sqrt{2}}$ and $w_r=d$, $\cos\theta_r=\frac{1}{3}$, so $q_r=\frac{1}{3}$, $\mu=\frac{4}{3}p=\frac{2}{3}n$, $V=\frac{2}{9}p$, and $\mu+\frac{V}{\mu}=\frac{2}{3}n+\frac{1}{6}$ (Lean \texttt{thm33}).
+\end{proof}
+
+% ============================================================================
+\section{Benchmarks, Figures, and Three-Layer Verification}
+% ============================================================================
+
+Tables~\ref{tab:spec-orth}--\ref{tab:k2m-omegac} and Figures~\ref{fig:frust-k2m}--\ref{fig:scale-rev} summarize exact benchmarks produced by {\small\texttt{reproduce\_numerics.py}} and {\small\texttt{generate\_figures.py}}.
+
+\begin{table}[htbp]
+\centering
+\caption{Left: exact ferromagnetic bipartite ceiling $\frac{d}{\sqrt{2}}$ ($Q_d^+,K_{d,d}^+$) vs.\ exact orthogonal Star-floor saturation $\frac{d}{\sqrt{d+1}}$ ($Q_d^\pi,K_{d,d}^{H_d}$) and the MSS Ramanujan barrier $2\sqrt{\frac{d(d-1)}{d+1}}$ (Theorems~\ref{thm:degree-ceiling}--\ref{thm:spectral-master}). Right: complete graphs $K_n^+$ vs.\ Paley/Conference $K_n^\sigma$ ($\frac{n-1}{\sqrt{n}}$).}
+\label{tab:spec-orth}
+\small
+\begin{tabular}{@{}rrrrr@{\hspace{1.6em}}rrrr@{}}
+\toprule
+$d$ & $\kappa_{\mathrm{ent}}(Q_d^+,K_{d,d}^+)$ & $\kappa_{\mathrm{ent}}(Q_d^\pi,K_{d,d}^{H_d})$ & Ratio & Ram.\ UB & $K_n$ & $\kappa_{\mathrm{ent}}(K_n^+)$ & $\kappa_{\mathrm{ent}}(K_n^\sigma)$ & Ratio \\
+\midrule
+$2$  & $1.414214$ & $1.154701$ & $1.2247$ & $1.632993$ & $K_5$  & $1.897367$ & $1.788854$ & $1.0607$ \\
+$3$  & $2.121320$ & $1.500000$ & $1.4142$ & $2.449490$ & $K_6$  & $2.309401$ & $2.041241$ & $1.1314$ \\
+$4$  & $2.828427$ & $1.788854$ & $1.5811$ & $3.098387$ & $K_9$  & $3.464102$ & $2.666667$ & $1.2990$ \\
+$8$  & $5.656854$ & $2.666667$ & $2.1213$ & $4.988877$ & $K_{13}$ & $4.992302$ & $3.328201$ & $1.5000$ \\
+$12$ & $8.485281$ & $3.328201$ & $2.5495$ & $6.373020$ & $K_{17}$ & $6.534974$ & $3.880570$ & $1.6840$ \\
+$16$ & $11.313708$ & $3.880570$ & $2.9155$ & $7.514691$ & $K_{25}$ & $9.616652$ & $4.800000$ & $2.0035$ \\
+$32$ & $22.627417$ & $5.570485$ & $4.0620$ & $10.965511$ & $K_{29}$ & $11.157184$ & $5.199469$ & $2.1458$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Left: exact $K_{2,m}^{(k)}$ frustration phase transition threshold $r_c(m)$ and minimal Star-phase minority count $k_{\min}^{\mathrm{STAR}}=m-\lfloor r_c(m)\rfloor$ (Theorem~\ref{thm:kab-k2m}). Right: exact finite-$\Omega$ positivity thresholds $\Omega_c^{\mathrm{Star}}(d)$ (inside the Clifford sandwich $[\frac{\sqrt{d+1}}{d},\frac{2}{\sqrt{d}}]$) vs.\ macroscopic GHZ onset $\Omega_c^{\mathrm{GHZ}}(K_{d,d}^+)$, illustrating the exact scale reversal (Theorem~\ref{thm:finite-omega}).}
+\label{tab:k2m-omegac}
+\small
+\begin{tabular}{@{}rrrr@{\hspace{1.8em}}rrrrr@{}}
+\toprule
+$m$ & $\kappa_{\mathrm{ent}}(S_m)$ & $r_c(m)$ & $k_{\min}^{\mathrm{STAR}}$ & $d$ & $\Omega_c^{\mathrm{Star}}(d)$ & Clifford band & $\Omega_c^{\mathrm{GHZ}}(K_{d,d}^+)$ & $\frac{\lambda_{\max}(B_{1,d})}{\sqrt{d}}$ \\
+\midrule
+$2$  & $1.154701$ & $1.5352$ & $1$ & $1$   & $2.000000$ & $[1.4142,2.0000]$ & $2.000000$ & $0.500000$ \\
+$3$  & $1.500000$ & $2.1645$ & $1$ & $2$   & $1.341641$ & $[0.8660,1.4142]$ & $1.897367$ & $0.527046$ \\
+$4$  & $1.788854$ & $2.7596$ & $2$ & $3$   & $1.075918$ & $[0.6667,1.1547]$ & $1.863498$ & $0.536612$ \\
+$5$  & $2.041241$ & $3.3333$ & $2$ & $4$   & $0.923372$ & $[0.5590,1.0000]$ & $1.846652$ & $0.541493$ \\
+$6$  & $2.267787$ & $3.8926$ & $3$ & $8$   & $0.644071$ & $[0.3750,0.7071]$ & $1.821503$ & $0.548935$ \\
+$10$ & $3.015113$ & $6.0485$ & $4$ & $16$  & $0.452318$ & $[0.2577,0.5000]$ & $1.808987$ & $0.552708$ \\
+$20$ & $4.364358$ & $11.2213$ & $9$ & $64$  & $0.224998$ & $[0.1260,0.2500]$ & $1.799626$ & $0.555560$ \\
+ & & & & $128$ & $0.158961$ & $[0.0887,0.1768]$ & $1.798068$ & $0.556037$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_frustration_saturation_and_k2m_transition.pdf}
+\caption{(a) Exact degree scaling of $\kappa_{\mathrm{ent}}(G,\sigma)$: ferromagnetic bipartite ceiling $\frac{d}{\sqrt{2}}$ ($Q_d^+,K_{d,d}^+$) and complete $K_{d+1}^+$ vs.\ the Marcus--Spielman--Srivastava Ramanujan frustration band and exact orthogonal Star-floor saturation $\frac{d}{\sqrt{d+1}}$ ($Q_d^\pi$, $K_{d,d}^{H_d}$, Paley/Conference $K_{d+1}^\sigma$). (b) Sharp first-order GHZ-to-Star frustration phase transition on signed $K_{2,m}^{(k)}$ as a function of minority fraction $k/m$, converging into the razor-sharp $O(1)$ band $r_c(m)\in(\frac{m}{2}+1,\frac{m}{2}+\frac{3}{2})$ for all $m\ge 9$.}
+\label{fig:frust-k2m}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_finite_omega_scale_reversal.pdf}
+\caption{(a) Exact finite-$\Omega$ curvature trajectories on $C_4=K_{2,2}^+$ and $K_{3,3}^+$ ($\gamma=1,|J|=1$): 1-body Star cuts lose positivity first ($\Omega_c^{\mathrm{Star}}=1.342, 1.076$) while macroscopic GHZ cuts remain positive to $\Omega_c^{\mathrm{GHZ}}=1.897, 1.863$ before overtaking Stars at strong drive. (b) Degree scaling of $\Omega_c(d)$: $O(d^{-1/2})$ Star onset pinned inside the Clifford sandwich $[\frac{\sqrt{d+1}}{d},\frac{2}{\sqrt{d}}]$ vs.\ $O(1)$ macroscopic GHZ onset.}
+\label{fig:scale-rev}
+\end{figure}
+
+\subsection{Three-Layer Machine-Checked Verification Architecture}
+\begin{enumerate}
+\item \textbf{Layer 1 --- Constructive \texttt{Init}-only Lean~4.36.0} ({\small\texttt{SpinProductIsingSpectralLaw.lean}}): $34/34$ substantive theorems compiled with \texttt{lean -DwarningAsError=true} with zero warnings, zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero Mathlib (axiom audit strictly \texttt{[]} or \texttt{[propext, Quot.sound]}), mechanizing the cleared-denominator algebraic, SOS, monotonicity, and phase-transition cores of Theorems~\ref{thm:spin-product}--\ref{thm:finite-omega}.
+\item \textbf{Layer 2 --- AST-Audited Zero-Float Exact $\mathbb{Q}$ Suite} ({\small\texttt{verify\_zero\_float.py}}): $6/6$ exact rational suites ({\small\texttt{ZERO\_FLOAT\_AST\_CLEAN}}, master SHA-256 {\small\texttt{fc6b434b}\allowbreak\texttt{ba958456}\allowbreak\texttt{bc7745c2}\allowbreak\texttt{417034d4}\allowbreak\texttt{091b0ee8}\allowbreak\texttt{1e4d891d}\allowbreak\texttt{dcf13eb8}\allowbreak\texttt{ced7e491}}):
+(S1) exact $15\times 15$ ($n=2$, $\gamma=(1,2)$, $J=3$: $\Tr(S^2)=54,\Tr(S^4)=585$) and $63\times 63$ ($n=3$, $\gamma=(1,2,3)$, signed $K_3$: $\Tr(S^2)=\frac{602}{3},\Tr(S^4)=\frac{426571}{150}$) heterogeneous Pauli-weight cancellation and cut-block trace equivalence;
+(S2) exact all-$2^m$-eigenvalue spin-product trace matching, convex/concave sandwich, and rational $LDL^\top$ pencil bracketing on heterogeneous and zero-weight blocks;
+(S3) exhaustive exact $\mathbb{Q}$ all-cut-block certifications of $Q_3^+$ ($\frac{9}{2}$), $Q_3^\pi$ ($\frac{9}{4}$, $(A_{Q_3^\pi})^2=3I_8$), $K_{4,4}^+$ ($8$), $K_{4,4}^{H_4}$ ($\frac{16}{5}$, $H_4^\top H_4=4I_4$), Paley $K_5$ ($\frac{16}{5}$), Conference $K_6$ ($\frac{25}{6}$, $C_6^2=5I_6$), and Paley $K_9$ ($\frac{64}{9}$);
+(S4) exhaustive exact $\mathbb{Q}$ all-cut certifications of $K_{2,3}^+$ ($\frac{18}{5}$), $K_{3,4}^+$ ($\frac{48}{7}$), and all $K_{2,m}^{(k)}$ ($m=2..5$, all $k\le\lfloor m/2\rfloor$)---totaling $28{,}178$ certified signed cut-block sectors;
+(S5) exact rational finite-$\Omega$ positivity pencils $D^2+\Omega X_w$ certifying $K_2$ ($\Omega_c=2$), $S_2$ ($\Omega_c=\frac{3}{\sqrt{5}}$), and exact Star-vs-GHZ scale reversal on $C_4$ ($\Omega=\frac{3}{2}$) and $K_{3,3}^+$ ($\Omega=1.1$ vs.\ $1.8$); and
+(S6) strict self-AST audit.
+\item \textbf{Layer 3 --- Reproducible Numerics, Figures \& Tests:} {\small\texttt{scripts/reproduce\_numerics.py}} (complete $2^m$-spectrum errors $8.88\times 10^{-16}$ to $3.55\times 10^{-15}$), {\small\texttt{scripts/generate\_figures.py}}, and {\small\texttt{tests/test\_c32.py}} ($6/6$ \texttt{pytest} checks passing).
+\end{enumerate}
+
+% ============================================================================
+\section{Scope, Limitations, and Open Problems}
+% ============================================================================
+
+\emph{Honest scope:} Our results establish exact spectral laws for the \emph{local} Petz/BKM entropic Ricci curvature operator $\Curv_f(\mathcal{L}_\Omega^*)$ at the invariant state $\sigma_\Omega$ under commuting diagonal Ising interactions and local single-qubit $T_1=T_2$ baths (both unital depolarizing at all finite $\Omega$ and non-unital $|+\rangle$-reset as $|\Omega|\to\infty$). Extending these exact spectral laws from local Fisher-information contraction at $\sigma_\Omega$ to global modified logarithmic Sobolev inequalities (MLSI) over the full state manifold, or to non-commuting $XY$/Heisenberg/transverse-field interactions, remains open.
+
+Three concrete open problems are directly motivated by Theorems~\ref{thm:spin-product}--\ref{thm:finite-omega}:
+\begin{enumerate}
+\item \textbf{Exact Sherrington--Kirkpatrick constant:} Theorem~\ref{thm:spectral-master}(5b) proves $(1-o(1))\sqrt{n}\le\kappa_{\mathrm{ent}}(K_n^{\mathrm{SK}})\le(2+o(1))\sqrt{n}$ w.h.p. Does $\kappa_{\mathrm{ent}}(K_n^{\mathrm{SK}})/\sqrt{n}$ converge in probability to a deterministic constant $c_{\mathrm{SK}}\in(1,2)$, and how does $c_{\mathrm{SK}}$ relate to the Parisi ground-state constant $P_*\approx 0.7632$?
+\item \textbf{Sharp $\ell^1$-degree and spectral bounds for heterogeneous rates:} Does a weighted generalization of Theorem~\ref{thm:degree-ceiling} characterize the exact extremal rate allocation $\gamma_v>0$ minimizing $\kappa_{\mathrm{ent}}(G,J,\gamma)$ for a fixed interaction graph $(G,J)$?
+\item \textbf{Non-commuting $XY$/Heisenberg breakdown:} When $H$ contains non-commuting $X_u X_v + Y_u Y_v$ couplings, internal cut edges no longer commute with $E_{A,\epsilon}$; identifying whether an analogous integrable spin-chain reduction survives on 1D rings or bipartite lattices is an open problem.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{Petz1996} D.~Petz, \emph{Monotone metrics on matrix spaces}, Linear Algebra Appl.\ \textbf{244} (1996), 81--96.
+\bibitem{LesniewskiRuskai1999} A.~Lesniewski and M.~B.~Ruskai, \emph{Monotone Riemannian metrics and relative entropy on noncommutative probability spaces}, J.~Math.\ Phys.\ \textbf{40} (1999), 5702--5724.
+\bibitem{CarlenMaas2017} E.~A.~Carlen and J.~Maas, \emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance}, J.~Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+\bibitem{CarlenMaas2020} E.~A.~Carlen and J.~Maas, \emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems}, J.~Stat.\ Phys.\ \textbf{178} (2020), 319--378.
+\bibitem{DattaRouze2020} N.~Datta and C.~Rouz\'e, \emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality}, Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+\bibitem{WirthZhang2023} M.~Wirth and H.~Zhang, \emph{Complete gradient estimates of quantum Markov semigroups}, Comm.\ Math.\ Phys.\ \textbf{401} (2023), 241--274.
+\bibitem{KastoryanoTemme2013} M.~J.~Kastoryano and K.~Temme, \emph{Quantum logarithmic Sobolev inequalities and rapid mixing}, J.~Math.\ Phys.\ \textbf{54} (2013), 052202.
+\bibitem{GaoRouze2022} L.~Gao and C.~Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), 183--238.
+\bibitem{BrannanGaoJunge2022} M.~Brannan, L.~Gao, and M.~Junge, \emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below}, Adv.\ Math.\ \textbf{394} (2022), 108129.
+\bibitem{Lindblad1976} G.~Lindblad, \emph{On the generators of quantum dynamical semigroups}, Comm.\ Math.\ Phys.\ \textbf{48} (1976), 119--130.
+\bibitem{GKS1976} V.~Gorini, A.~Kossakowski, and E.~C.~G.~Sudarshan, \emph{Completely positive dynamical semigroups of $N$-level systems}, J.~Math.\ Phys.\ \textbf{17} (1976), 821--825.
+\bibitem{MSS2015} A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava, \emph{Interlacing families I: Bipartite Ramanujan graphs of all degrees}, Ann.\ of Math.\ \textbf{182} (2015), 307--325.
+\bibitem{FurediKomlos1981} Z.~F\"uredi and J.~Koml\'os, \emph{The eigenvalues of random symmetric matrices}, Combinatorica \textbf{1} (1981), 233--241.
+\bibitem{Harary1953} F.~Harary, \emph{On the notion of balance of a signed graph}, Michigan Math.\ J.\ \textbf{2} (1953), 143--146.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,27 @@
+name: Verify Lean 4, Zero-Float Q Suite, and Pytest
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: pip install numpy matplotlib pytest
+      - name: Run AST-audited Zero-Float Exact Q Suite
+        run: python3 verify/verify_zero_float.py
+      - name: Run Pytest Verification Suite
+        run: pytest -q tests/test_c32.py
+      - name: Install elan & Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Compile Constructive Init-only Lean 4.36.0
+        run: lean -DwarningAsError=true lean/SpinProductIsingSpectralLaw.lean

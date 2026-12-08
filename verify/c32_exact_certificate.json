@@ -1,0 +1,222 @@
+{
+  "S1_full_pauli_heterogeneous": {
+    "n2_het_J3": {
+      "dim": 15,
+      "pauli_weight_cancel": true,
+      "tr_S2": "54",
+      "tr_S4": "585"
+    },
+    "n3_het_signed_K3": {
+      "dim": 63,
+      "pauli_weight_cancel": true,
+      "tr_S2": "602/3",
+      "tr_S4": "426571/150"
+    }
+  },
+  "S2_spin_product_spectrum_sandwich": {
+    "het_3q": {
+      "pencil_certified": true,
+      "sandwich_lb_sq": "169/7",
+      "sandwich_ub_sq": "198/7",
+      "tr_S2_exact": "2834/35"
+    },
+    "het_zero_w": {
+      "pencil_certified": true,
+      "sandwich_lb_sq": "32/7",
+      "sandwich_ub_sq": "5",
+      "tr_S2_exact": "35/2"
+    }
+  },
+  "S3_orthogonal_and_bipartite_families": {
+    "Conference_K6": {
+      "cuts_checked": 332,
+      "methods": {
+        "jensen": 302,
+        "zero": 30
+      },
+      "target_mu": "25/6"
+    },
+    "K44_Hadamard": {
+      "cuts_checked": 3152,
+      "methods": {
+        "jensen": 2824,
+        "zero": 328
+      },
+      "target_mu": "16/5"
+    },
+    "K44_ferro": {
+      "cuts_checked": 3152,
+      "methods": {
+        "jensen": 2678,
+        "zero": 474
+      },
+      "target_mu": "8"
+    },
+    "Paley_K5": {
+      "cuts_checked": 105,
+      "methods": {
+        "jensen": 90,
+        "zero": 15
+      },
+      "target_mu": "16/5"
+    },
+    "Paley_K9": {
+      "cuts_checked": 9585,
+      "methods": {
+        "jensen": 9204,
+        "zero": 381
+      },
+      "target_mu": "64/9"
+    },
+    "Q3_0flux": {
+      "cuts_checked": 3152,
+      "methods": {
+        "jensen": 3044,
+        "zero": 108
+      },
+      "target_mu": "9/2"
+    },
+    "Q3_piflux": {
+      "cuts_checked": 3152,
+      "methods": {
+        "jensen": 3040,
+        "zero": 112
+      },
+      "target_mu": "9/4"
+    }
+  },
+  "S4_kab_and_k2m_transition": {
+    "K2_2_k0": {
+      "cuts_checked": 32,
+      "methods": {
+        "jensen": 22,
+        "zero": 10
+      },
+      "phase": "GHZ",
+      "target_mu": "2"
+    },
+    "K2_2_k1": {
+      "cuts_checked": 32,
+      "methods": {
+        "jensen": 24,
+        "zero": 8
+      },
+      "phase": "STAR",
+      "target_mu": "4/3"
+    },
+    "K2_3_k0": {
+      "cuts_checked": 105,
+      "methods": {
+        "jensen": 83,
+        "zero": 22
+      },
+      "phase": "GHZ",
+      "target_mu": "18/5"
+    },
+    "K2_3_k1": {
+      "cuts_checked": 105,
+      "methods": {
+        "jensen": 90,
+        "zero": 15
+      },
+      "phase": "STAR",
+      "target_mu": "9/4"
+    },
+    "K2_4_k0": {
+      "cuts_checked": 332,
+      "methods": {
+        "jensen": 246,
+        "zero": 86
+      },
+      "phase": "GHZ",
+      "target_mu": "16/3"
+    },
+    "K2_4_k1": {
+      "cuts_checked": 332,
+      "methods": {
+        "jensen": 271,
+        "zero": 61
+      },
+      "phase": "GHZ",
+      "target_mu": "18/5"
+    },
+    "K2_4_k2": {
+      "cuts_checked": 332,
+      "methods": {
+        "jensen": 276,
+        "zero": 56
+      },
+      "phase": "STAR",
+      "target_mu": "16/5"
+    },
+    "K2_5_k0": {
+      "cuts_checked": 1029,
+      "methods": {
+        "jensen": 793,
+        "zero": 236
+      },
+      "phase": "GHZ",
+      "target_mu": "50/7"
+    },
+    "K2_5_k1": {
+      "cuts_checked": 1029,
+      "methods": {
+        "jensen": 874,
+        "zero": 155
+      },
+      "phase": "GHZ",
+      "target_mu": "16/3"
+    },
+    "K2_5_k2": {
+      "cuts_checked": 1029,
+      "methods": {
+        "jensen": 903,
+        "zero": 126
+      },
+      "phase": "STAR",
+      "target_mu": "25/6"
+    },
+    "K_2_3_ferro": {
+      "cuts_checked": 105,
+      "methods": {
+        "jensen": 83,
+        "zero": 22
+      },
+      "target_mu": "18/5"
+    },
+    "K_3_4_ferro": {
+      "cuts_checked": 1029,
+      "methods": {
+        "jensen": 927,
+        "zero": 102
+      },
+      "target_mu": "48/7"
+    }
+  },
+  "S5_finite_omega_thresholds": {
+    "C4_scale_reversal_at_Om_3_2": {
+      "ghz_strictly_pd_at_1.5": true,
+      "star_negative_at_1.5": true
+    },
+    "K2_exact_Omega_c_2": {
+      "fails_2.001": true,
+      "psd_at_2": true,
+      "rank_at_2": 1
+    },
+    "K33_scale_reversal": {
+      "ghz_strictly_pd_at_1.8": true,
+      "star_negative_at_1.1": true
+    },
+    "S2_Omega_c_3_over_sqrt5": {
+      "fails_1.3417": true,
+      "psd_1.3416": true
+    }
+  },
+  "S6_ast_audit": {
+    "ast_status": "ZERO_FLOAT_AST_CLEAN"
+  },
+  "master_sha256": "fc6b434bba958456bc7745c2417034d4091b0ee81e4d891ddcf13eb8ced7e491",
+  "record_id": "ARR-2026-673TF4ED8A9Z3TRY"
+}
+MASTER_SHA256=fc6b434bba958456bc7745c2417034d4091b0ee81e4d891ddcf13eb8ced7e491
+ALL_6_SUITES_ZERO_FLOAT_AST_CLEAN=PASS
